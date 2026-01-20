@@ -1,0 +1,39 @@
+=== VV Label Data 통계 ===
+생성 시간: 2025-11-27T22:05:15.154711
+
+총 주소: 31,742개
+모두 CEX (Stopping Point)
+
+=== Provider 분포 (Top 10) ===
+Binance: 18,120개
+Bybit: 4,553개
+OKX: 3,087개
+Bitget: 3,027개
+FTX: 2,329개
+GATE: 158개
+HTX: 118개
+Backpack Exchange: 85개
+Crypto.com Singapore: 71개
+BitMEX: 70개
+
+=== 전체 Provider (20개) ===
+Binance: 18,120개
+Bybit: 4,553개
+OKX: 3,087개
+Bitget: 3,027개
+FTX: 2,329개
+GATE: 158개
+HTX: 118개
+Backpack Exchange: 85개
+Crypto.com Singapore: 71개
+BitMEX: 70개
+BingX: 52개
+Huobi: 40개
+Upbit Indonesia: 12개
+Upbit Thailand: 10개
+OrangeX: 4개
+BlockFin: 2개
+Upbit Korea: 1개
+Batonex: 1개
+Flipster Panama: 1개
+Deepcoin: 1개

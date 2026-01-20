@@ -1,0 +1,99 @@
+{
+    "generated_at": "2025-10-24T00:00:00Z",
+    "elasticsearch": {
+        "version": "8.13.4",
+        "cluster_name": "docker-cluster",
+        "url": "https://localhost:9200"
+    },
+    "indices_summary": {
+        "ethereum_mainnet_blockchain_transfer_action_sample": {
+            "docs_count": 12022767,
+            "store_size": "870.3mb",
+            "date_range": {
+                "min": "2025-02-15T00:00:11.000Z",
+                "max": "2025-02-15T13:16:23.000Z"
+            },
+            "description": "Ethereum ERC-20 token transfer actions"
+        },
+        "ethereum_mainnet_blockchain_trade_action__20250127_sample": {
+            "docs_count": 376534,
+            "store_size": "19.9mb",
+            "date_range": {
+                "min": "2025-01-27T00:00:11.000Z",
+                "max": "2025-01-27T04:34:35.000Z"
+            },
+            "description": "Ethereum DEX trade actions (Uniswap v3)"
+        },
+        "ethereum_mainnet_blockchain_bridge_deposit_action__20240101_sample": {
+            "docs_count": 306681,
+            "store_size": "17.8mb",
+            "date_range": {
+                "min": "2024-01-01T00:05:59.000Z",
+                "max": "2024-01-13T15:07:11.000Z"
+            },
+            "description": "Ethereum L1 to L2 bridge deposit actions (Optimism Bridge)"
+        },
+        "ethereum_mainnet_blockchain_bridge_withdraw_action__20240101_sample": {
+            "docs_count": 303034,
+            "store_size": "17.4mb",
+            "description": "Ethereum L2 to L1 bridge withdraw actions"
+        },
+        "tron_mainnet_blockchain_transfer_action_sample": {
+            "docs_count": 10844788,
+            "store_size": "739.5mb",
+            "date_range": {
+                "min": "2025-02-20T00:00:00.000Z",
+                "max": "2025-02-21T03:37:57.000Z"
+            },
+            "description": "Tron TRC-20 token transfer actions"
+        },
+        "tron_mainnet_blockchain_trade_action__20240101_sample": {
+            "docs_count": 374832,
+            "store_size": "18.2mb",
+            "date_range": {
+                "min": "2024-01-01T00:00:09.000Z",
+                "max": "2024-01-07T12:50:51.000Z"
+            },
+            "description": "Tron DEX trade actions"
+        },
+        "tron_mainnet_blockchain_bridge_deposit_action__20240101_sample": {
+            "docs_count": 299948,
+            "store_size": "15.2mb",
+            "date_range": {
+                "min": "2024-01-01T03:33:27.000Z",
+                "max": "2025-10-23T19:23:45.000Z"
+            },
+            "description": "Tron bridge deposit actions"
+        },
+        "tron_mainnet_blockchain_bridge_withdraw_action__20240101_sample": {
+            "docs_count": 299962,
+            "store_size": "15.4mb",
+            "description": "Tron bridge withdraw actions"
+        },
+        "bitcoin_mainnet_account_asset_movement_sample": {
+            "docs_count": 23679714,
+            "store_size": "1.5gb",
+            "date_range": {
+                "min": "2025-02-02T00:05:26.000Z",
+                "max": "2025-02-07T23:12:36.000Z"
+            },
+            "description": "Bitcoin UTXO account asset movement (with Bybit, HOT wallet tags)"
+        }
+    },
+    "total_stats": {
+        "total_documents": 48507260,
+        "total_storage": "3.1gb",
+        "networks": [
+            "ethereum",
+            "tron",
+            "bitcoin"
+        ],
+        "action_types": [
+            "transfer",
+            "trade",
+            "bridge_deposit",
+            "bridge_withdraw",
+            "account_asset_movement"
+        ]
+    }
+}

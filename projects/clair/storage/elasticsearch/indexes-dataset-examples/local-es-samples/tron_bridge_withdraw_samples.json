@@ -1,0 +1,293 @@
+{
+    "took": 3,
+    "timed_out": false,
+    "_shards": {
+        "total": 1,
+        "successful": 1,
+        "skipped": 0,
+        "failed": 0
+    },
+    "hits": {
+        "total": {
+            "value": 10000,
+            "relation": "eq"
+        },
+        "max_score": 1.0,
+        "hits": [
+            {
+                "_index": "tron_mainnet_blockchain_bridge_withdraw_action__20240101_sample",
+                "_id": "https://clairx.ai/BlockchainBridgeWithdrawAction/evm.728126428/6f48ca6fd62401e89a5455a16e0814321f6d4fe9e303a7ec5d7e68501f8b023f/-1/1",
+                "_score": 1.0,
+                "_source": {
+                    "entity_id": "https://clairx.ai/BlockchainBridgeWithdrawAction/evm.728126428/6f48ca6fd62401e89a5455a16e0814321f6d4fe9e303a7ec5d7e68501f8b023f/-1/1",
+                    "entity_type": "https://clairx.ai/BlockchainBridgeWithdrawAction",
+                    "graph": "https://clairx.ai/graph/tron/mainnet",
+                    "predicates": [
+                        {
+                            "name": "identifier",
+                            "value_keyword": "https://clairx.ai/BlockchainBridgeWithdrawAction/evm.728126428/6f48ca6fd62401e89a5455a16e0814321f6d4fe9e303a7ec5d7e68501f8b023f/-1/1"
+                        },
+                        {
+                            "name": "logIndex",
+                            "value_long": 1
+                        },
+                        {
+                            "name": "traceIndex",
+                            "value_long": -1
+                        },
+                        {
+                            "name": "endTime",
+                            "value_date": "2024-01-01T06:13:30.000Z"
+                        },
+                        {
+                            "name": "network",
+                            "value_uri": "https://clairx.ai/BlockchainNetwork/evm.728126428"
+                        },
+                        {
+                            "name": "executedBy.sameAs",
+                            "value_uri": "https://clairx.ai/BlockchainProtocolDeployment/evm.728126428/meson/TKWqpzNucNNBMpfaE47F8CLhA8vzfNndH4"
+                        },
+                        {
+                            "name": "executedBy.implements",
+                            "value_uri": "https://clairx.ai/BridgeProtocol/meson"
+                        },
+                        {
+                            "name": "executedBy.name",
+                            "value_string": "meson"
+                        },
+                        {
+                            "name": "executedBy.contractAccount.sameAs",
+                            "value_uri": "https://clairx.ai/BlockchainAccount/evm.728126428/TKWqpzNucNNBMpfaE47F8CLhA8vzfNndH4"
+                        },
+                        {
+                            "name": "executedBy.contractAccount.network",
+                            "value_uri": "https://clairx.ai/BlockchainNetwork/evm.728126428"
+                        },
+                        {
+                            "name": "executedBy.contractAccount.accountAddress",
+                            "value_keyword": "TKWqpzNucNNBMpfaE47F8CLhA8vzfNndH4"
+                        },
+                        {
+                            "name": "executedBy.contractAccount.accountType",
+                            "value_keyword": "https://clairx.ai/CA"
+                        },
+                        {
+                            "name": "receivedAmount.value",
+                            "value_bigint": {
+                                "v": "3007410683",
+                                "v1": 3007410683,
+                                "v2": 0,
+                                "v3": 0,
+                                "v4": 0,
+                                "v5": 0
+                            }
+                        },
+                        {
+                            "name": "receivedAmount.asset.sameAs",
+                            "value_uri": "https://clairx.ai/FungibleToken/evm.728126428/TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"
+                        },
+                        {
+                            "name": "receivedAmount.asset.decimals",
+                            "value_long": 6
+                        },
+                        {
+                            "name": "receivedAmount.asset.symbol",
+                            "value_keyword": "USDT"
+                        },
+                        {
+                            "name": "receivedAmount.fiatEquivalent.value",
+                            "value_double": 3007.1234426415135
+                        },
+                        {
+                            "name": "receivedAmount.fiatEquivalent.currency",
+                            "value_keyword": "USD"
+                        },
+                        {
+                            "name": "blockTimestamp",
+                            "value_date": "2024-01-01T06:13:30.000Z"
+                        },
+                        {
+                            "name": "blockNumber",
+                            "value_long": 57818660
+                        },
+                        {
+                            "name": "transactionId",
+                            "value_keyword": "6f48ca6fd62401e89a5455a16e0814321f6d4fe9e303a7ec5d7e68501f8b023f"
+                        },
+                        {
+                            "name": "transaction",
+                            "value_uri": "https://clairx.ai/BlockchainTransaction/evm.728126428/6f48ca6fd62401e89a5455a16e0814321f6d4fe9e303a7ec5d7e68501f8b023f"
+                        },
+                        {
+                            "name": "sender.sameAs",
+                            "value_uri": "https://clairx.ai/BlockchainAccount/evm.56/0xf5bd0e813928db6bfe3b5c99c9f86691958dd824"
+                        },
+                        {
+                            "name": "sender.network",
+                            "value_uri": "https://clairx.ai/BlockchainNetwork/evm.56"
+                        },
+                        {
+                            "name": "sender.accountAddress",
+                            "value_keyword": "0xf5bd0e813928db6bfe3b5c99c9f86691958dd824"
+                        },
+                        {
+                            "name": "recipient.sameAs",
+                            "value_uri": "https://clairx.ai/BlockchainAccount/evm.728126428/TBBAHgfpiH7b7XuPhPD8MSKifXnBw5WCgg"
+                        },
+                        {
+                            "name": "recipient.network",
+                            "value_uri": "https://clairx.ai/BlockchainNetwork/evm.728126428"
+                        },
+                        {
+                            "name": "recipient.accountAddress",
+                            "value_keyword": "TBBAHgfpiH7b7XuPhPD8MSKifXnBw5WCgg"
+                        },
+                        {
+                            "name": "recipient.accountType",
+                            "value_keyword": "https://clairx.ai/EOA"
+                        }
+                    ],
+                    "sort_order": "000057818660000000430000000000000001",
+                    "updated_at": "2025-07-23T01:23:44.951020+00:00"
+                }
+            },
+            {
+                "_index": "tron_mainnet_blockchain_bridge_withdraw_action__20240101_sample",
+                "_id": "https://clairx.ai/BlockchainBridgeWithdrawAction/evm.728126428/9a9d4ac50100daf41a8f32e50decca312498b2deac55589f3f65edb5b6e0f6e1/-1/1",
+                "_score": 1.0,
+                "_source": {
+                    "entity_id": "https://clairx.ai/BlockchainBridgeWithdrawAction/evm.728126428/9a9d4ac50100daf41a8f32e50decca312498b2deac55589f3f65edb5b6e0f6e1/-1/1",
+                    "entity_type": "https://clairx.ai/BlockchainBridgeWithdrawAction",
+                    "graph": "https://clairx.ai/graph/tron/mainnet",
+                    "predicates": [
+                        {
+                            "name": "identifier",
+                            "value_keyword": "https://clairx.ai/BlockchainBridgeWithdrawAction/evm.728126428/9a9d4ac50100daf41a8f32e50decca312498b2deac55589f3f65edb5b6e0f6e1/-1/1"
+                        },
+                        {
+                            "name": "logIndex",
+                            "value_long": 1
+                        },
+                        {
+                            "name": "traceIndex",
+                            "value_long": -1
+                        },
+                        {
+                            "name": "endTime",
+                            "value_date": "2024-01-01T08:00:12.000Z"
+                        },
+                        {
+                            "name": "network",
+                            "value_uri": "https://clairx.ai/BlockchainNetwork/evm.728126428"
+                        },
+                        {
+                            "name": "executedBy.sameAs",
+                            "value_uri": "https://clairx.ai/BlockchainProtocolDeployment/evm.728126428/allbridge/TAuErcuAtU6BPt6YwL51JZ4RpDCPQASCU2"
+                        },
+                        {
+                            "name": "executedBy.implements",
+                            "value_uri": "https://clairx.ai/BridgeProtocol/allbridge"
+                        },
+                        {
+                            "name": "executedBy.name",
+                            "value_string": "allbridge"
+                        },
+                        {
+                            "name": "executedBy.contractAccount.sameAs",
+                            "value_uri": "https://clairx.ai/BlockchainAccount/evm.728126428/TAuErcuAtU6BPt6YwL51JZ4RpDCPQASCU2"
+                        },
+                        {
+                            "name": "executedBy.contractAccount.network",
+                            "value_uri": "https://clairx.ai/BlockchainNetwork/evm.728126428"
+                        },
+                        {
+                            "name": "executedBy.contractAccount.accountAddress",
+                            "value_keyword": "TAuErcuAtU6BPt6YwL51JZ4RpDCPQASCU2"
+                        },
+                        {
+                            "name": "executedBy.contractAccount.accountType",
+                            "value_keyword": "https://clairx.ai/CA"
+                        },
+                        {
+                            "name": "receivedAmount.value",
+                            "value_bigint": {
+                                "v": "474761788",
+                                "v1": 474761788,
+                                "v2": 0,
+                                "v3": 0,
+                                "v4": 0,
+                                "v5": 0
+                            }
+                        },
+                        {
+                            "name": "receivedAmount.asset.sameAs",
+                            "value_uri": "https://clairx.ai/FungibleToken/evm.728126428/TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"
+                        },
+                        {
+                            "name": "receivedAmount.asset.decimals",
+                            "value_long": 6
+                        },
+                        {
+                            "name": "receivedAmount.asset.symbol",
+                            "value_keyword": "USDT"
+                        },
+                        {
+                            "name": "receivedAmount.fiatEquivalent.value",
+                            "value_double": 474.7164430968407
+                        },
+                        {
+                            "name": "receivedAmount.fiatEquivalent.currency",
+                            "value_keyword": "USD"
+                        },
+                        {
+                            "name": "blockTimestamp",
+                            "value_date": "2024-01-01T08:00:12.000Z"
+                        },
+                        {
+                            "name": "blockNumber",
+                            "value_long": 57820794
+                        },
+                        {
+                            "name": "transactionId",
+                            "value_keyword": "9a9d4ac50100daf41a8f32e50decca312498b2deac55589f3f65edb5b6e0f6e1"
+                        },
+                        {
+                            "name": "transaction",
+                            "value_uri": "https://clairx.ai/BlockchainTransaction/evm.728126428/9a9d4ac50100daf41a8f32e50decca312498b2deac55589f3f65edb5b6e0f6e1"
+                        },
+                        {
+                            "name": "sender.sameAs",
+                            "value_uri": "https://clairx.ai/BlockchainAccount//"
+                        },
+                        {
+                            "name": "sender.network",
+                            "value_uri": "https://clairx.ai/BlockchainNetwork/"
+                        },
+                        {
+                            "name": "sender.accountAddress",
+                            "value_keyword": ""
+                        },
+                        {
+                            "name": "recipient.sameAs",
+                            "value_uri": "https://clairx.ai/BlockchainAccount/evm.728126428/TQTi6xnU87UBHoMGSyaGhr87LBTimLi5Fw"
+                        },
+                        {
+                            "name": "recipient.network",
+                            "value_uri": "https://clairx.ai/BlockchainNetwork/evm.728126428"
+                        },
+                        {
+                            "name": "recipient.accountAddress",
+                            "value_keyword": "TQTi6xnU87UBHoMGSyaGhr87LBTimLi5Fw"
+                        },
+                        {
+                            "name": "recipient.accountType",
+                            "value_keyword": "https://clairx.ai/EOA"
+                        }
+                    ],
+                    "sort_order": "000057820794000001100000000000000001",
+                    "updated_at": "2025-07-23T01:23:44.951286+00:00"
+                }
+            }
+        ]
+    }
+}

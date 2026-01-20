@@ -1,0 +1,1213 @@
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <https://schema.org/> .
+@prefix clair: <https://clairx.ai/> .
+
+<https://clairx.ai/>
+    a rdfs:Class ;
+    rdfs:label "Clair Ontology" ;
+    rdfs:comment "An RDFS ontology for representing blockchain data using schema.org-compatible classes and properties." ;
+    schema:version "v1.0" .
+
+# Define custom XSD types
+xsd:keyword a rdfs:Datatype ;
+    rdfs:label "Keyword" ;
+    rdfs:comment "A simple string type used for keywords." ;
+    rdfs:subClassOf xsd:string .
+
+xsd:biginteger a rdfs:Datatype ;
+    rdfs:label "BigInteger" ;
+    rdfs:comment "A large integer type following the pattern -?[0-9]+" ;
+    xsd:pattern "-?[0-9]+" ;
+    rdfs:subClassOf xsd:string .
+
+xsd:hash a rdfs:Datatype ;
+    rdfs:label "Hash" ;
+    rdfs:comment "A hexadecimal hash string that starts with 0x and consists of at least 2 hex characters." ;
+    xsd:pattern "0x[0-9a-fA-F]{2,}" ;
+    rdfs:subClassOf xsd:string .
+
+# Enumeration
+clair:AccountType a rdfs:Class ;
+    rdfs:label "AccountType" ;
+    rdfs:comment "An enumeration representing Ethereum account types." ;
+    rdfs:subClassOf schema:Enumeration .
+
+clair:EOA a clair:AccountType ;
+    rdfs:label "Externally Owned Account (EOA)" ;
+    rdfs:comment "An account controlled by a private key, not a smart contract." .
+
+clair:CA a clair:AccountType ;
+    rdfs:label "Contract Account (CA)" ;
+    rdfs:comment "A smart contract account with no private key, controlled by code." .
+
+### DigitalMonetaryAmount
+clair:DigitalMonetaryAmount a rdfs:Class ;
+    rdfs:label "Digital Monetary Amount" ;
+    rdfs:comment "A monetary value represented in a blockchain-based digital asset. Extends schema:MonetaryAmount." ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:subClassOf schema:MonetaryAmount .
+
+### Digital asset (token, coin, etc.) URI linking
+clair:asset a rdf:Property ;
+    schema:domainIncludes clair:DigitalMonetaryAmount ; 
+    schema:rangeIncludes clair:DigitalAsset ; 
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "asset" ;
+    rdfs:comment "The digital asset (e.g., token or native coin) being transferred or measured." .
+
+### Converted fiat currency expression
+clair:fiatEquivalent a rdf:Property ;
+    schema:domainIncludes clair:DigitalMonetaryAmount ; 
+    schema:rangeIncludes schema:MonetaryAmount ; 
+    rdfs:label "fiat equivalent" ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:comment "The fiat money equivalent of the digital monetary value at a specific point in time." .
+
+### Conversion time
+clair:quotedAt a rdf:Property ;
+    schema:domainIncludes schema:MonetaryAmount ; 
+    schema:rangeIncludes xsd:dateTime ; 
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "quoted at" ;
+    rdfs:comment "The datetime at which the fiat equivalent value was quoted or calculated." .
+
+### Exchange rate data source
+clair:priceSource a rdf:Property ;
+    schema:domainIncludes schema:MonetaryAmount ; 
+    schema:rangeIncludes xsd:keyword ; 
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "price source" ;
+    rdfs:comment "The source of the fiat pricing data (e.g., CoinGecko, Chainlink, Binance API)." .
+
+schema:value a rdf:Property ;
+    rdfs:label "value" ;
+    rdfs:comment "The value of a [[QuantitativeValue]] (including [[Observation]]) or property value node.\\n\\n* For [[QuantitativeValue]] and [[MonetaryAmount]], the recommended type for values is 'Number'.\\n* For [[PropertyValue]], it can be 'Text', 'Number', 'Boolean', or 'StructuredValue'.\\n* Use values from 0123456789 (Unicode 'DIGIT ZERO' (U+0030) to 'DIGIT NINE' (U+0039)) rather than superficially similar Unicode symbols.\\n* Use '.' (Unicode 'FULL STOP' (U+002E)) rather than ',' to indicate a decimal point. Avoid using these symbols as a readability separator." ;
+    schema:contributor <https://schema.org/docs/collab/GoodRelationsTerms> ;
+    schema:domainIncludes schema:MonetaryAmount,
+        schema:PropertyValue,
+        schema:QuantitativeValue ;
+    schema:rangeIncludes schema:Boolean,
+        schema:Number,
+        schema:StructuredValue,
+        schema:Text,
+        xsd:biginteger .
+
+### BlockchainTransaction
+clair:BlockchainTransaction a rdfs:Class ;
+    rdfs:label "Blockchain Transaction" ;
+    rdfs:comment "A successfully executed transaction recorded on a blockchain ledger. Contains metadata such as network, block timestamp, and associated fee." ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:subClassOf schema:Intangible .
+
+### Transaction Id
+clair:transactionId a rdf:Property ;
+    rdfs:domainIncludes clair:BlockchainTransaction, clair:BlockchainAction, clair:UTXORecord, clair:SpentUTXORecord, clair:AccountAssetMovementInTransaction ;
+    schema:rangeIncludes xsd:keyword ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "transaction id" ;
+    rdfs:comment "The unique identifier (hash) of the transaction on the blockchain." .
+
+### Blockchain Network
+clair:network a rdf:Property ;
+    schema:domainIncludes clair:BlockchainTransaction, clair:BlockchainProduct, clair:SmartContract, clair:BlockchainAction ;
+    schema:rangeIncludes clair:BlockchainNetwork ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "network" ;
+    rdfs:comment "The blockchain network on which the transaction was executed." .
+
+clair:blockTimestamp a rdf:Property ;
+    schema:domainIncludes clair:BlockchainTransaction, clair:BlockchainAction, clair:UTXORecord, clair:SpentUTXORecord, clair:AccountAssetMovementInTransaction ;
+    schema:rangeIncludes xsd:dateTime ; 
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "block timestamp" ;
+    rdfs:comment "The creation time of the block that includes this transaction." .
+
+clair:blockNumber a rdf:Property ;
+    schema:domainIncludes clair:BlockchainTransaction, clair:BlockchainAction, clair:UTXORecord, clair:SpentUTXORecord, clair:AccountAssetMovementInTransaction ;
+    schema:rangeIncludes xsd:integer ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "block number" ;
+    rdfs:comment "The block number in which the transaction was included." .
+
+clair:fee a rdf:Property ;
+    schema:domainIncludes clair:BlockchainTransaction, clair:BlockchainAction ;
+    schema:rangeIncludes clair:DigitalMonetaryAmount ; 
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "transaction fee" ;
+    rdfs:comment "The fee paid to execute the transaction, usually in the network's native token." .
+
+clair:transactionNote a rdf:Property ;
+    schema:domainIncludes clair:BlockchainTransaction ;
+    schema:rangeIncludes clair:TransactionNote ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "transaction note" ;
+    rdfs:comment "Optional user-defined metadata or memo attached to the transaction." .
+
+clair:transactionIndex a rdf:Property ;
+    schema:domainIncludes clair:BlockchainTransaction, clair:BlockchainAction, clair:UTXORecord, clair:SpentUTXORecord ;
+    schema:rangeIncludes xsd:integer ;
+    rdfs:label "transaction index" ;
+    rdfs:comment "The position of the transaction within the block." ;
+    schema:isPartOf <https://clairx.ai> .
+
+clair:fromAccount a rdf:Property ;
+    schema:domainIncludes clair:BlockchainTransaction ;
+    schema:rangeIncludes clair:BlockchainAccount ;
+    rdfs:label "from account" ;
+    rdfs:comment "The blockchain account that initiated the transaction." ;
+    schema:isPartOf <https://clairx.ai> .
+
+clair:toAccount a rdf:Property ;
+    schema:domainIncludes clair:BlockchainTransaction ;
+    schema:rangeIncludes clair:BlockchainAccount ;
+    rdfs:label "to account" ;
+    rdfs:comment "The blockchain account that received the transaction, if applicable." ;
+    schema:isPartOf <https://clairx.ai> .
+
+clair:nonce a rdf:Property ;
+    schema:domainIncludes clair:BlockchainTransaction ;
+    schema:rangeIncludes xsd:nonNegativeInteger ;
+    rdfs:label "nonce" ;
+    rdfs:comment "The number of prior transactions sent by the sender." ;
+    schema:isPartOf <https://clairx.ai> .
+
+clair:transferredValue a rdf:Property ;
+    schema:domainIncludes clair:BlockchainTransaction ;
+    schema:rangeIncludes xsd:biginteger ;
+    rdfs:label "transferred value" ;
+    rdfs:comment "The amount of native token transferred in this transaction." ;
+    schema:isPartOf <https://clairx.ai> .
+
+### TransactionNote
+clair:TransactionNote a rdfs:Class ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "Transaction Note" ;
+    rdfs:comment "Optional user-defined memo or metadata attached to a blockchain transaction. Does not represent an on-chain action." ;
+    rdfs:subClassOf schema:Intangible .
+
+### Note contents (text)
+clair:noteContent a rdf:Property ;
+    schema:domainIncludes clair:TransactionNote ;
+    schema:rangeIncludes xsd:string ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "note content" ;
+    rdfs:comment "The content of the transaction note, often used as memo or tag." .
+
+### Note format (plainText, json, etc.)
+clair:noteFormat a rdf:Property ;
+    schema:domainIncludes clair:TransactionNote ;
+    schema:rangeIncludes xsd:keyword ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "note format" ;
+    rdfs:comment "Format of the note (e.g., plainText, markdown, json)." .
+
+### BlockchainProduct
+clair:BlockchainProduct a rdfs:Class ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "Blockchain Product" ;
+    rdfs:comment "A blockchain-based product or offering, inspired by schema:FinancialProduct. Includes tokens, accounts, and protocol services offered to users." ;
+    rdfs:subClassOf schema:Service ;
+    skos:relatedMatch schema:FinancialProduct .
+
+# ==============================================================================
+# KYC Ontology (ServiceUserRole - Role Pattern)
+# ==============================================================================
+#
+# ServiceUserRole follows Schema.org Role Pattern (same property name on both sides):
+# Service -[clair:user]-> ServiceUserRole -[clair:user]-> Person
+#
+# Example:
+# <Service/upbit> clair:user [
+#     a clair:ServiceUserRole ;
+#     clair:user <Person/hong> ;
+#     clair:userId "upbit_user_123" ;
+#     clair:registrationDate "2020-01-15"^^xsd:date ;
+#     clair:kycStatus "Verified" ;
+# ] .
+#
+# <Person/hong> a schema:Person ;
+#     schema:name "홍길동" ;
+#     schema:homeLocation <Place/kr/seoul/gangnam> .
+#
+# Benefits:
+# - One Person can be a user of multiple services (Upbit, Bithumb, Coinbase)
+# - Service-specific metadata (userId, registrationDate, kycStatus) stored per role
+# - Consistent with KYB patterns (ExecutiveRole, ShareholderRole)
+# - Schema.org Role Pattern compliant (same property name on both sides)
+
+### ServiceUserRole Entity
+
+clair:ServiceUserRole a rdfs:Class ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "Service User Role" ;
+    rdfs:comment "A role representing a person's membership in a blockchain service. Links to actual Person entity via clair:user property. Enables tracking service-specific metadata like userId and KYC status." ;
+    rdfs:subClassOf schema:Role .
+
+### ServiceUserRole Connection Property (Schema.org Role Pattern)
+# Same property name on both sides: Service -[user]-> Role -[user]-> Person
+
+clair:user a rdf:Property ;
+    schema:domainIncludes schema:Service, clair:ServiceUserRole ;
+    schema:rangeIncludes clair:ServiceUserRole, schema:Person ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "user" ;
+    rdfs:comment "Links a service to its user roles, or a ServiceUserRole to the actual Person entity. Following Schema.org Role Pattern with same property name on both sides." .
+
+### ServiceUserRole Metadata Properties
+
+clair:userId a rdf:Property ;
+    schema:domainIncludes clair:ServiceUserRole ;
+    schema:rangeIncludes xsd:keyword ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "user ID" ;
+    rdfs:comment "The unique identifier of the user within the service (e.g., upbit_user_123)." .
+
+clair:registrationDate a rdf:Property ;
+    schema:domainIncludes clair:ServiceUserRole ;
+    schema:rangeIncludes xsd:date ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "registration date" ;
+    rdfs:comment "The date when the user registered with the service." .
+
+clair:kycStatus a rdf:Property ;
+    schema:domainIncludes clair:ServiceUserRole ;
+    schema:rangeIncludes xsd:keyword ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "KYC status" ;
+    rdfs:comment "KYC verification status. Verified = service's full KYC completed. Examples: Pending, Verified, Rejected, Expired." .
+
+clair:personalIdentificationNumber a rdf:Property ;
+    schema:domainIncludes clair:ServiceUserRole ;
+    schema:rangeIncludes xsd:keyword ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "personal identification number" ;
+    rdfs:comment "Personal identification number used for KYC (e.g., Korea CI - Connecting Information)." .
+
+# Person uses schema.org standard properties directly:
+# - schema:name: User's name
+# - schema:gender: Gender (Male, Female)
+# - schema:birthDate: Birth date
+# - schema:nationality: Nationality
+# - schema:telephone: Phone number
+# - schema:email: Email address
+# - schema:homeLocation: User's home location (Place entity)
+# - schema:address: Detailed address (PostalAddress)
+# - schema:worksFor: Organization the user works for
+# - schema:jobTitle: Job title / occupation
+# - schema:occupationalCategory: Occupation classification code (KSCO, ISCO-08, etc.)
+
+# ==============================================================================
+# KYB Ontology (Organization Properties)
+# ==============================================================================
+
+# Note: Organization uses schema:Organization directly without extension
+# schema:Organization - https://schema.org/Organization
+
+### Organization Properties (Internationalized)
+
+clair:regulatoryFilingId a rdf:Property ;
+    schema:domainIncludes schema:Organization ;
+    schema:rangeIncludes xsd:keyword ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "regulatory filing ID" ;
+    rdfs:comment "Regulatory authority filing identifier. Korea: DART corpCode (8 digits), US: SEC CIK (10 digits)." .
+
+clair:legalRegistrationNumber a rdf:Property ;
+    schema:domainIncludes schema:Organization ;
+    schema:rangeIncludes xsd:keyword ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "legal registration number" ;
+    rdfs:comment "Legal entity registration number. Korea: 법인등록번호 (13 digits), US: State Registration Number." .
+
+# Note: Stock exchange ID (MIC) is included in schema:tickerSymbol format (e.g., "XKRX 005930")
+
+clair:fiscalYearEnd a rdf:Property ;
+    schema:domainIncludes schema:Organization ;
+    schema:rangeIncludes xsd:keyword ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "fiscal year end" ;
+    rdfs:comment "Fiscal year-end month (1-12). Most companies use 12 (December)." .
+
+### ShareholderRole Entity and Properties
+
+# ShareholderRole follows Schema.org Role Pattern (same property name on both sides):
+# Organization -[clair:shareholder]-> ShareholderRole -[clair:shareholder]-> Person/Organization
+#
+# Example:
+# :samsung a schema:Organization ;
+#     clair:shareholder [
+#         a clair:ShareholderRole ;
+#         clair:shareholder :national_pension ;
+#         clair:shareholderType "Institutional" ;
+#         clair:ownershipPercentage 8.51 ;
+#         clair:stockClass "Common" ;
+#         clair:recordDate "2024-12-31"^^xsd:date ;
+#     ] .
+#
+# :national_pension a schema:Organization ;
+#     schema:name "National Pension Service" .
+
+clair:ShareholderRole a rdfs:Class ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "Shareholder Role" ;
+    rdfs:comment "A role representing ownership stake in an organization. Links to actual Person or Organization entity via clair:shareholder property." ;
+    rdfs:subClassOf schema:Intangible .
+
+### ShareholderRole Connection Property (Schema.org Role Pattern)
+# Same property name on both sides: Organization -[shareholder]-> Role -[shareholder]-> Person/Organization
+
+clair:shareholder a rdf:Property ;
+    schema:domainIncludes schema:Organization, clair:ShareholderRole ;
+    schema:rangeIncludes clair:ShareholderRole, schema:Person, schema:Organization ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "shareholder" ;
+    rdfs:comment "Links an organization to its shareholder roles, or a ShareholderRole to the actual shareholder entity (Person or Organization). Following Schema.org Role Pattern with same property name on both sides." .
+
+# ShareholderRole uses schema:name for display name (optional, for convenience)
+# 예: schema:name "National Pension Service" or "홍길동"
+
+clair:shareholderType a rdf:Property ;
+    schema:domainIncludes clair:ShareholderRole ;
+    schema:rangeIncludes xsd:keyword ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "shareholder type" ;
+    rdfs:comment "Type of shareholder. Examples: Majority, Institutional, Related Party, Individual." .
+
+clair:ownershipPercentage a rdf:Property ;
+    schema:domainIncludes clair:ShareholderRole ;
+    schema:rangeIncludes xsd:double ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "ownership percentage" ;
+    rdfs:comment "Percentage of shares owned by the shareholder." .
+
+clair:stockClass a rdf:Property ;
+    schema:domainIncludes clair:ShareholderRole ;
+    schema:rangeIncludes xsd:keyword ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "stock class" ;
+    rdfs:comment "Class of stock owned. Examples: Common, Preferred." .
+
+clair:recordDate a rdf:Property ;
+    schema:domainIncludes clair:ShareholderRole ;
+    schema:rangeIncludes xsd:date ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "record date" ;
+    rdfs:comment "The date on which shareholder ownership is officially recorded." .
+
+### ExecutiveRole Entity and Properties
+
+# ExecutiveRole follows Schema.org Role Pattern (same property name on both sides):
+# Organization -[clair:executive]-> ExecutiveRole -[clair:executive]-> Person
+#
+# Example:
+# :samsung a schema:Organization ;
+#     clair:executive [
+#         a clair:ExecutiveRole ;
+#         clair:executive :han_jonghee ;
+#         schema:roleName "CEO" ;
+#         clair:positionType "Officer" ;
+#         clair:fullTimeStatus "Full-time" ;
+#         schema:startDate "2021-03-24"^^xsd:date ;
+#     ] .
+#
+# :han_jonghee a schema:Person ;
+#     schema:name "Jong-Hee Han" ;
+#     schema:gender schema:Male ;
+#     schema:birthDate "1962-03"^^xsd:gYearMonth ;
+#     clair:careerHistory "Former VP at Samsung" .
+#
+# Properties on ExecutiveRole:
+# - clair:executive: Links Organization to ExecutiveRole, and ExecutiveRole to Person
+# - schema:roleName: Position title (CEO, CFO, Director)
+# - clair:positionType: Registration status (Officer, Director, Non-Executive / 등기임원, 미등기임원)
+# - clair:fullTimeStatus: Employment status (Full-time, Part-time / 상근, 비상근)
+# - schema:startDate: Start date
+# - schema:endDate: End date
+# - schema:responsibilities: Job responsibilities (optional)
+
+clair:ExecutiveRole a rdfs:Class ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "Executive Role" ;
+    rdfs:comment "A role representing an executive position in an organization. Links to actual Person entity via clair:executive property." ;
+    rdfs:subClassOf schema:Role .
+
+### ExecutiveRole Connection Property (Schema.org Role Pattern)
+# Same property name on both sides: Organization -[executive]-> Role -[executive]-> Person
+
+clair:executive a rdf:Property ;
+    schema:domainIncludes schema:Organization, clair:ExecutiveRole ;
+    schema:rangeIncludes clair:ExecutiveRole, schema:Person ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "executive" ;
+    rdfs:comment "Links an organization to its executive roles, or an ExecutiveRole to the actual Person entity. Following Schema.org Role Pattern with same property name on both sides." .
+
+clair:positionType a rdf:Property ;
+    schema:domainIncludes clair:ExecutiveRole ;
+    schema:rangeIncludes xsd:keyword ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "position type" ;
+    rdfs:comment "Registration status of the executive position. Examples: Officer, Director, Non-Executive (or 등기임원, 미등기임원 in Korea)." .
+
+clair:fullTimeStatus a rdf:Property ;
+    schema:domainIncludes clair:ExecutiveRole ;
+    schema:rangeIncludes xsd:keyword ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "full time status" ;
+    rdfs:comment "Employment status of the executive. Examples: Full-time, Part-time (or 상근, 비상근 in Korea)." .
+
+clair:careerHistory a rdf:Property ;
+    schema:domainIncludes schema:Person ;
+    schema:rangeIncludes xsd:string ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "career history" ;
+    rdfs:comment "Summary of previous career and work experience." .
+
+# Reuse schema.org properties for Organization:
+# - schema:name: Organization name (한글명)
+# - schema:alternateName: Alternative name (약칭)
+# - schema:legalName: Legal name (영문명)
+# - schema:ceo: CEO name
+# - schema:foundingDate: Founding date
+# - schema:address: Full address string
+# - schema:location: Place entity reference
+# - schema:addressRegion: Region code (seoul, gyeonggi, etc.)
+# - schema:url: Website URL
+# - schema:industry: Industry description
+
+# ==============================================================================
+# Place Ontology (Schema.org Standard Hierarchy)
+# ==============================================================================
+#
+# Place Hierarchy (Schema.org standard):
+#   schema:Place
+#   └── schema:AdministrativeArea
+#       ├── schema:Country ─── addressCountry (KR, US)
+#       ├── schema:State ───── addressRegion (Seoul, California)
+#       └── schema:City ────── addressLocality (Gangnam-gu, San Francisco)
+#
+# Schema.org Properties (PostalAddress):
+# - schema:addressCountry: Country code (KR, US)
+# - schema:addressRegion: State/Province (Seoul, California)
+# - schema:addressLocality: City (Gangnam-gu, San Francisco)
+# - schema:streetAddress: Street address (테헤란로 123)
+# - schema:postalCode: Postal code (06236)
+# - schema:containedInPlace: Parent place reference
+#
+# Clair Extensions:
+# - clair:addressSubLocality: Sub-locality (읍/면/동, neighborhood)
+# - clair:connectedFrom: IPAddress → City relationship
+#
+# Entity Relationships:
+# - Person/Organization → schema:homeLocation/schema:location → City
+# - Person/Organization → schema:address → PostalAddress (detailed address)
+# - IPAddress → clair:connectedFrom → City/State
+# - Place → schema:containedInPlace → Parent Place (hierarchy)
+
+### BlockchainAccount
+clair:BlockchainAccount a rdfs:Class ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "Blockchain Account" ;
+    rdfs:comment "An account or wallet that can hold digital assets and perform blockchain actions." ;
+    rdfs:subClassOf clair:BlockchainProduct .
+
+clair:accountAddress a rdf:Property ;
+    schema:domainIncludes clair:BlockchainAccount, clair:AccountAssetMovementInTransaction ;
+    schema:rangeIncludes xsd:keyword ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "account address" ;
+    rdfs:comment "The unique address of the blockchain account." .
+
+clair:alternativeAddress a rdf:Property ;
+    schema:domainIncludes clair:BlockchainAccount ;
+    schema:rangeIncludes xsd:keyword ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "alternative account address" ;
+    rdfs:comment "The alternative address of the blockchain account." .
+
+clair:accountType a rdf:Property ;
+    schema:domainIncludes clair:BlockchainAccount ;
+    schema:rangeIncludes clair:AccountType ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "account type" ;
+    rdfs:comment "Type of account (e.g., Owned Account (EOA) or Contract Account (CA))." .
+
+clair:walletType a rdf:Property ;
+    schema:domainIncludes clair:BlockchainAccount ;
+    schema:rangeIncludes xsd:keyword ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "wallet type" ;
+    rdfs:comment "Wallet type classification. Examples: UserDeposit, BusinessDeposit, HotWallet, ColdWallet, Treasury." .
+
+### BlockchainAccount Ownership Relations (KYC Connection)
+#
+# Custodial (Service holds private key):
+#   BlockchainAccount -[issuedBy]-> BlockchainService (who created)
+#   BlockchainAccount -[allocatedTo]-> Person/Organization (who owns)
+#
+# Non-custodial (User holds private key):
+#   BlockchainAccount -[controlledBy]-> Person/Organization (who controls)
+#   BlockchainAccount -[registeredAt]-> BlockchainService (optional, for withdrawal)
+#
+# Example (Custodial - User deposit address):
+#   <Account/0x123> clair:issuedBy <Service/upbit> ;
+#                   clair:allocatedTo <Person/hong> ;
+#                   clair:walletType "UserDeposit" .
+#
+# Example (Custodial - Business member):
+#   <Account/0x456> clair:issuedBy <Service/upbit> ;
+#                   clair:allocatedTo <Organization/acme_corp> ;
+#                   clair:walletType "BusinessDeposit" .
+#
+# Example (Service-owned - Hot wallet):
+#   <Account/0x789> clair:issuedBy <Service/upbit> ;
+#                   clair:walletType "HotWallet" .
+#
+# Example (Service-owned - Cold wallet):
+#   <Account/0xdef> clair:issuedBy <Service/upbit> ;
+#                   clair:walletType "ColdWallet" .
+#
+# Example (Non-custodial - External wallet registered at Upbit):
+#   <Account/0xabc> clair:controlledBy <Person/hong> ;
+#                   clair:registeredAt <Service/upbit> .
+
+clair:allocatedTo a rdf:Property ;
+    schema:domainIncludes clair:BlockchainAccount ;
+    schema:rangeIncludes schema:Person, schema:Organization ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "allocated to" ;
+    rdfs:comment "The person or organization to whom a custodial blockchain account is allocated. Used when the service holds the private key (e.g., exchange deposit address, business member account)." .
+
+clair:controlledBy a rdf:Property ;
+    schema:domainIncludes clair:BlockchainAccount ;
+    schema:rangeIncludes schema:Person, schema:Organization ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "controlled by" ;
+    rdfs:comment "The person or organization who controls a non-custodial blockchain account. Used when the owner holds the private key (e.g., personal wallet, corporate treasury)." .
+
+clair:issuedBy a rdf:Property ;
+    schema:domainIncludes clair:BlockchainAccount ;
+    schema:rangeIncludes clair:BlockchainService ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "issued by" ;
+    rdfs:comment "The blockchain service that issued/created this account. Typically used for custodial accounts." .
+
+clair:registeredAt a rdf:Property ;
+    schema:domainIncludes clair:BlockchainAccount ;
+    schema:rangeIncludes clair:BlockchainService ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "registered at" ;
+    rdfs:comment "The blockchain service where this account is registered for withdrawal. Used for non-custodial accounts registered at exchanges." .
+
+### BlockchainNetwork
+clair:BlockchainNetwork a rdfs:Class ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "Blockchain Network" ;
+    rdfs:comment "A public or private blockchain network, such as Ethereum, Solana, or Tron." ;
+    rdfs:subClassOf clair:BlockchainProduct .
+
+clair:nativeToken a rdf:Property ;
+    schema:domainIncludes clair:BlockchainNetwork ; 
+    schema:rangeIncludes clair:NativeToken ; 
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "native token" ;
+    rdfs:comment "The base token used to pay fees on this blockchain network." .
+
+clair:chainType a rdf:Property ;
+    schema:domainIncludes clair:BlockchainNetwork ; 
+    schema:rangeIncludes xsd:keyword ; 
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "chain type" ;
+    rdfs:comment "The protocol family or platform type (e.g., evm, cosmos, solana, aptos)." .
+
+clair:chainIdentifier a rdf:Property ;
+    schema:domainIncludes clair:BlockchainNetwork ; 
+    schema:rangeIncludes xsd:keyword ; 
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "chain identifier" ;
+    rdfs:comment "The raw chain ID or string identifier as used in bridge or data source." .
+
+clair:isKnownNetwork a rdf:Property ;
+    schema:domainIncludes clair:BlockchainNetwork ; 
+    schema:rangeIncludes xsd:boolean ; 
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "is known network" ;
+    rdfs:comment "Indicates whether the network is recognized and has a known mapping in Claire." .
+
+### DigitalAsset
+clair:DigitalAsset a rdfs:Class ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "Digital Asset" ;
+    rdfs:comment "A blockchain-based digital asset, such as a token or native coin." ;
+    rdfs:subClassOf clair:BlockchainProduct .
+
+clair:symbol a rdf:Property ;
+    schema:domainIncludes clair:DigitalAsset ; 
+    schema:rangeIncludes xsd:keyword ; 
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "symbol" ;
+    rdfs:comment "The ticker symbol of the asset (e.g., ETH, USDC)." .
+
+clair:decimals a rdf:Property ;
+    schema:domainIncludes clair:DigitalAsset ; 
+    schema:rangeIncludes xsd:integer ; 
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "decimals" ;
+    rdfs:comment "The number of decimal places the asset uses." .
+
+clair:NativeToken a rdfs:Class ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "Native Token" ;
+    rdfs:comment "A native token used as the base currency of a blockchain network (e.g., ETH, SOL)." ;
+    rdfs:subClassOf clair:DigitalAsset .
+
+clair:FungibleToken a rdfs:Class ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "Fungible Token" ;
+    rdfs:comment "A smart contract-based fungible token (e.g., ERC-20, TRC-20)." ;
+    rdfs:subClassOf clair:DigitalAsset , clair:SmartContract .
+
+clair:totalSupply a rdf:Property ;
+    schema:domainIncludes clair:FungibleToken ; 
+    schema:rangeIncludes xsd:biginteger ; 
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "total supply" ;
+    rdfs:comment "The total supply of the fungible token." .
+
+clair:tokenStandard a rdf:Property ;
+    schema:domainIncludes clair:FungibleToken ; 
+    schema:rangeIncludes xsd:keyword ; 
+    rdfs:label "token standard" ;
+    rdfs:comment "The technical standard of the token (e.g., ERC-20, TRC-20)." .
+
+### BlockchainService (Abstract class)
+clair:BlockchainService a rdfs:Class ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "Blockchain Service" ;
+    rdfs:comment "A service provided by a smart contract protocol on a blockchain." ;
+    rdfs:subClassOf clair:BlockchainProduct .
+
+### ExchangeService
+clair:BlockchainExchangeService a rdfs:Class ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "Blockchain Exchange Service" ;
+    rdfs:comment "A service that facilitates exchange of digital assets, including centralized and decentralized exchanges." ;
+    rdfs:subClassOf clair:BlockchainService .
+
+clair:CexService a rdfs:Class ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "Centralized Exchange Service" ;
+    rdfs:comment "A digital asset exchange operated by a centralized organization (e.g., Binance, Upbit)." ;
+    rdfs:subClassOf clair:BlockchainExchangeService .
+
+### BlockchainProtocol
+clair:BlockchainProtocol a rdfs:Class ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "Blockchain Protocol" ;
+    rdfs:comment "A smart contract protocol that defines the logic for a blockchain-based service (e.g., DEX, bridge, lending)." ;
+    rdfs:subClassOf clair:BlockchainService .
+
+### BridgeProtocol
+clair:BridgeProtocol a rdfs:Class ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "Bridge Protocol" ;
+    rdfs:comment "A protocol that enables asset transfers between different blockchain networks." ;
+    rdfs:subClassOf clair:BlockchainProtocol .
+
+### DexProtocol
+clair:DexProtocol a rdfs:Class ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "Decentralized Exchange Protocol" ;
+    rdfs:comment "A protocol for decentralized exchange of tokens, deployed as smart contracts." ;
+    rdfs:subClassOf clair:BlockchainProtocol , clair:BlockchainExchangeService .
+
+### SmartContract
+clair:SmartContract a rdfs:Class ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "Smart Contract" ;
+    rdfs:comment "An executable piece of code deployed on a blockchain, represented as a form of CreativeWork." ;
+    rdfs:subClassOf schema:CreativeWork .
+
+schema:publisher a rdf:Property ;
+    rdfs:label "publisher" ;
+    schema:domainIncludes schema:CreativeWork ;
+    schema:rangeIncludes schema:Organization,
+        schema:Person,
+        clair:BlockchainAccount ;
+    rdfs:comment "A blockchain account that deployed or published this smart contract." .
+
+### contractAccount
+clair:contractAccount a rdf:Property ;
+    schema:domainIncludes clair:SmartContract ; 
+    schema:rangeIncludes clair:BlockchainAccount ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "contract address" ;
+    rdfs:comment "The blockchain address where this smart contract is deployed." .
+
+### blockNumberCreated
+clair:blockNumberCreated a rdf:Property ;
+    schema:domainIncludes clair:SmartContract ; 
+    schema:rangeIncludes xsd:integer ; 
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "block number created" ;
+    rdfs:comment "The block number in which the contract was created." .
+
+### transactionHashCreated
+clair:transactionIdCreated a rdf:Property ;
+    schema:domainIncludes clair:SmartContract ; 
+    schema:rangeIncludes xsd:keyword ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "creation transaction hash" ;
+    rdfs:comment "The transaction hash that created this contract." .
+
+### BlockchainProtocolDeployment
+clair:BlockchainProtocolDeployment a rdfs:Class ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "Blockchain Protocol Deployment" ;
+    rdfs:comment "A deployed instance of a blockchain protocol, such as a DEX or bridge, on a specific network. Represents an executable smart contract." ;
+    rdfs:subClassOf clair:SmartContract .
+
+clair:implements a rdf:Property ;
+    schema:domainIncludes clair:BlockchainProtocolDeployment ; 
+    schema:rangeIncludes clair:BlockchainProtocol ; 
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "implements" ;
+    rdfs:comment "The protocol that this deployed smart contract implements." .
+
+### BlockchainAction
+clair:BlockchainAction a rdfs:Class ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "Blockchain Action" ;
+    rdfs:comment "An on-chain action that occurs as part of a blockchain transaction." ;
+    rdfs:subClassOf schema:Action .
+
+clair:transaction a rdf:Property ;
+    schema:domainIncludes clair:BlockchainAction ; 
+    schema:rangeIncludes clair:BlockchainTransaction ; 
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "transaction" ;
+    rdfs:comment "The blockchain transaction that this action is part of." .
+
+clair:executedBy a rdf:Property ;
+    schema:domainIncludes clair:BlockchainAction ; 
+    schema:rangeIncludes clair:SmartContract ; 
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "executed by" ;
+    rdfs:comment "The smart contract that executed this action." .
+
+clair:logIndex a rdf:Property ;
+    schema:domainIncludes clair:BlockchainAction ; 
+    schema:rangeIncludes xsd:integer ; 
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "log index" ;
+    rdfs:comment "The index of this action within the transaction logs or internal calls." .
+
+clair:traceIndex a rdf:Property ;
+    schema:domainIncludes clair:BlockchainAction ;
+    schema:rangeIncludes xsd:integer ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "trace index" ;
+    rdfs:comment "The position of this action within the full execution trace of the transaction, including nested internal calls or operations." .
+
+### DigitalAssetMovement
+clair:DigitalAssetMovement a rdfs:Class ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "Digital Asset Movement" ;
+    rdfs:comment "An action involving the transfer of a digital asset on-chain." ;
+    rdfs:subClassOf clair:BlockchainAction .
+
+schema:sender a rdf:Property ;
+    rdfs:label "sender" ;
+    rdfs:comment "A sub property of participant. The participant who is at the sending end of the action." ;
+    rdfs:subPropertyOf schema:participant ;
+    schema:domainIncludes schema:Message,
+        schema:ReceiveAction,
+        clair:DigitalAssetMovement ;
+    schema:rangeIncludes schema:Audience,
+        schema:Organization,
+        schema:Person,
+        clair:BlockchainAccount .
+
+schema:recipient a rdf:Property ;
+    rdfs:label "recipient" ;
+    rdfs:comment "A sub property of participant. The participant who is at the receiving end of the action." ;
+    rdfs:subPropertyOf schema:participant ;
+    schema:domainIncludes schema:AuthorizeAction,
+        schema:CommunicateAction,
+        schema:DonateAction,
+        schema:GiveAction,
+        schema:Message,
+        schema:PayAction,
+        schema:ReturnAction,
+        schema:SendAction,
+        schema:TipAction,
+        clair:DigitalAssetMovement ;
+    schema:rangeIncludes schema:Audience,
+        schema:ContactPoint,
+        schema:Organization,
+        schema:Person,
+        clair:BlockchainAccount .
+
+clair:sentAmount a rdf:Property ;
+    schema:domainIncludes clair:DigitalAssetMovement, clair:UTXORecord, clair:SpentUTXORecord, clair:AccountAssetMovementInTransaction ;
+    schema:rangeIncludes clair:DigitalMonetaryAmount ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "sent amount" ;
+    rdfs:comment "The digital asset amount transferred from the sender." .
+
+clair:BlockchainTransferAction a rdfs:Class ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "Blockchain Transfer Action" ;
+    rdfs:comment "A simple transfer of digital assets from one account to another." ;
+    rdfs:subClassOf clair:DigitalAssetMovement .
+
+clair:BlockchainTradeAction a rdfs:Class ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "Blockchain Trade Action" ;
+    rdfs:comment "A swap or trade of one digital asset for another (e.g., via DEX)." ;
+    rdfs:subClassOf clair:DigitalAssetMovement .
+
+clair:receivedAmount a rdf:Property ;
+    schema:domainIncludes clair:BlockchainTradeAction, clair:BlockchainBridgeWithdrawAction, clair:AccountAssetMovementInTransaction ;
+    schema:rangeIncludes clair:DigitalMonetaryAmount ; 
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "received amount" ;
+    rdfs:comment "The digital asset amount received by the sender as a result of the action." .
+
+clair:BlockchainBridgeDepositAction a rdfs:Class ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "Blockchain Bridge Deposit Action" ;
+    rdfs:comment "An action representing a cross-chain bridge deposit (asset locking)." ;
+    rdfs:subClassOf clair:DigitalAssetMovement .
+
+clair:BlockchainBridgeWithdrawAction a rdfs:Class ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "Blockchain Bridge Withdraw Action" ;
+    rdfs:comment "An action representing a cross-chain asset claim/unlock." ;
+    rdfs:subClassOf clair:DigitalAssetMovement .
+
+### SmartContractInteraction
+clair:SmartContractInteraction a rdfs:Class ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "Smart Contract Interaction" ;
+    rdfs:comment "An action involving the invocation of a smart contract function." ;
+    rdfs:subClassOf clair:BlockchainAction .
+
+clair:ContractSwapCallAction a rdfs:Class ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "Contract Swap Call Action" ;
+    rdfs:comment "A smart contract call to perform a swap (e.g., Uniswap exactInput)." ;
+    rdfs:subClassOf clair:SmartContractInteraction .
+
+clair:ContractStakeAction a rdfs:Class ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "Contract Stake Action" ;
+    rdfs:comment "A staking-related smart contract call." ;
+    rdfs:subClassOf clair:SmartContractInteraction .
+
+clair:ContractVoteAction a rdfs:Class ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "Contract Vote Action" ;
+    rdfs:comment "A governance vote executed via smart contract." ;
+    rdfs:subClassOf clair:SmartContractInteraction .
+
+clair:ContractCustomCallAction a rdfs:Class ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "Contract Custom Call Action" ;
+    rdfs:comment "A general-purpose contract call that does not fit a specific category." ;
+    rdfs:subClassOf clair:SmartContractInteraction .
+
+### BlockchainMessage
+clair:BlockchainMessage a rdfs:Class ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "Blockchain Message" ;
+    rdfs:comment "A standalone on-chain message or script broadcast (e.g., Bitcoin OP_RETURN)." ;
+    rdfs:subClassOf clair:BlockchainAction .
+
+clair:messageContent a rdf:Property ;
+    schema:domainIncludes clair:BlockchainMessage ; 
+    schema:rangeIncludes xsd:string ; 
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "message content" ;
+    rdfs:comment "The content of the blockchain message, often in plain text or hexadecimal form." .
+
+clair:messageType a rdf:Property ;
+    schema:domainIncludes clair:BlockchainMessage ; 
+    schema:rangeIncludes xsd:keyword ; 
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "message type" ;
+    rdfs:comment "The type or encoding method of the message (e.g., OP_RETURN, Memo, Instruction)." .
+
+clair:entityTag a rdf:Property ;
+    schema:domainIncludes schema:Thing ;
+    schema:rangeIncludes clair:EntityTag ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "entity tag" ;
+    rdfs:comment "A tag or label that classifies or annotates the entity." .
+
+clair:EntityTag a rdfs:Class ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "Entity Tag" ;
+    rdfs:comment "A structured tag that describes an entity, including its type, category, and risk score. Extends schema:DefinedTerm for blockchain-specific tagging. Currently defined for future use; tags are stored as predicates within BlockchainAccount entities." ;
+    rdfs:subClassOf schema:DefinedTerm .
+
+clair:tagType a rdf:Property ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "tag type" ;
+    rdfs:comment "The specific type of the tag." ;
+    schema:domainIncludes clair:EntityTag ;
+    schema:rangeIncludes xsd:keyword .
+    
+clair:tagCategory a rdf:Property ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "tag category" ;
+    rdfs:comment "The broader category to which the tag belongs." ;
+    schema:domainIncludes clair:EntityTag ;
+    schema:rangeIncludes xsd:keyword .
+    
+clair:riskScore a rdf:Property ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "risk score" ;
+    rdfs:comment "The risk score associated with the tag, typically on a 0.0-1.0 numerical scale." ;
+    schema:domainIncludes clair:EntityTag ;
+    schema:rangeIncludes xsd:double .
+    
+schema:dateCreated a rdf:Property ;
+    rdfs:label "dateCreated" ;
+    rdfs:comment "The date on which the CreativeWork was created or the item was added to a DataFeed." ;
+    schema:domainIncludes schema:CreativeWork,
+        schema:DataFeedItem,
+        clair:EntityTag ;
+    schema:rangeIncludes schema:Date,
+        schema:DateTime,
+        xsd:dateTime .
+
+schema:provider a rdf:Property ;
+    rdfs:label "provider" ;
+    rdfs:comment "The service provider, service operator, or service performer; the goods producer. Another party (a seller) may offer those services or goods on behalf of the provider. A provider may also serve as the seller." ;
+    schema:domainIncludes schema:Action,
+        schema:CreativeWork,
+        schema:EducationalOccupationalProgram,
+        schema:Invoice,
+        schema:ParcelDelivery,
+        schema:Reservation,
+        schema:Service,
+        schema:Trip,
+        clair:EntityTag ;
+        schema:isPartOf <https://pending.schema.org> ;
+    schema:rangeIncludes schema:Organization,
+        schema:Person ;
+    schema:source <https://github.com/schemaorg/schemaorg/issues/2289>,
+    <https://github.com/schemaorg/schemaorg/issues/2927> .
+
+### Current Tag Storage: Predicate-based approach
+
+clair:entityTagName a rdf:Property ;
+    schema:domainIncludes clair:BlockchainAccount ;
+    schema:rangeIncludes xsd:keyword ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "entity tag name" ;
+    rdfs:comment "Tag name(s) applied to this blockchain account. Multiple values allowed (array). This is a denormalized representation for query performance. In Elasticsearch: stored in separate dataservice_account_tag_* indexes as partial views of BlockchainAccount entities, distinguished by Named Graph (graph/tag/*). The same entity_id appears in both blockchain_account and account_tag indexes." .
+
+# Reuse schema.org properties for EntityTag:
+# - schema:name: Tag name (from DefinedTerm)
+# - schema:description: Tag description
+# - schema:provider: Tag provider (Organization or Person)
+# - schema:dateCreated: Tag creation date
+
+clair:UTXORecord a rdfs:Class ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "UTXO Record" ;
+    rdfs:comment "Represents an unspent transaction output (UTXO) in UTXO-based blockchain systems. The spending status is determined by whether this output is referenced as inputUTXORecord in another UTXOMoveAction." ;
+    rdfs:subClassOf schema:StructuredValue .
+
+
+clair:owner a rdf:Property ;
+    schema:domainIncludes clair:UTXORecord, clair:SpentUTXORecord ;
+    schema:rangeIncludes clair:BlockchainAccount ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "owner" ;
+    rdfs:comment "The blockchain account that owns this utxo record." .
+
+clair:voutIndex a rdf:Property ;
+    schema:domainIncludes clair:UTXORecord, clair:SpentUTXORecord ;
+    schema:rangeIncludes xsd:integer ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "vout index" ;
+    rdfs:comment "The index of this utxo record in the transaction's output list." .
+
+clair:scriptPubKey a rdf:Property ;
+    schema:domainIncludes clair:UTXORecord ;
+    schema:rangeIncludes xsd:keyword ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "script pub key" ;
+    rdfs:comment "The scriptPubKey of the UTXO record, used to lock the output." .
+
+clair:UTXOMoveAction a rdfs:Class ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "UTXO Move Action" ;
+    rdfs:comment "An action representing a UTXO-based transaction that consumes inputs and creates outputs." ;
+    rdfs:subClassOf clair:DigitalAssetMovement .
+
+clair:inputUTXORecord a rdf:Property ;
+    schema:domainIncludes clair:UTXOMoveAction ;
+    schema:rangeIncludes clair:UTXORecord ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "input UTXO record" ;
+    rdfs:comment "A previous transaction output that this action consumes as input." .
+
+clair:outputUTXORecord a rdf:Property ;
+    schema:domainIncludes clair:UTXOMoveAction, clair:SpentUTXORecord ;
+    schema:rangeIncludes clair:UTXORecord ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "output UTXO record" ;
+    rdfs:comment "A new transaction output created by this action." .
+
+clair:AccountAssetMovementInTransaction a rdfs:Class ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "Account Delta Record" ;
+    rdfs:comment "Per-account, per-asset balance change resulting from a blockchain transaction." ;
+    rdfs:subClassOf schema:StructuredValue .
+
+clair:UTXOCount a rdf:Property ;
+    schema:domainIncludes clair:DigitalMonetaryAmount ;
+    schema:rangeIncludes xsd:integer ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "utxo count" ;
+    rdfs:comment "The number of unspent transaction outputs (UTXOs) associated with a digital monetary amount in UTXO-based blockchain systems." .
+
+clair:numberOfAccounts a rdf:Property ;
+    schema:domainIncludes clair:DigitalMonetaryAmount ;
+    schema:rangeIncludes xsd:integer ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "number of accounts" ;
+    rdfs:comment "The number of distinct blockchain accounts involved in a digital monetary amount aggregation or transaction." .
+
+clair:SpentUTXORecord a rdfs:Class ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "Spent UTXO Record" ;
+    rdfs:comment "Represents a spent transaction output (UTXO) in UTXO-based blockchain systems. Contains information about both the creation and spending of the output." ;
+    rdfs:subClassOf schema:StructuredValue .
+
+clair:vinIndex a rdf:Property ;
+    schema:domainIncludes clair:SpentUTXORecord ;
+    schema:rangeIncludes xsd:integer ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "vin index" ;
+    rdfs:comment "The index of this input in the spending transaction's input list." .
+
+# ============================================
+# Place (Shared Across Domains)
+# ============================================
+#
+# Place Hierarchy (Schema.org standard):
+#   schema:Place
+#   └── schema:AdministrativeArea
+#       ├── schema:Country ─── addressCountry (KR, US)
+#       ├── schema:State ───── addressRegion (서울특별시, California)
+#       └── schema:City ────── addressLocality (강남구, San Francisco)
+#
+# Address Details:
+#   - Street address stored in schema:PostalAddress.streetAddress (text)
+#   - Sub-locality stored in clair:addressSubLocality (text)
+#   - Postal code stored in schema:PostalAddress.postalCode
+#
+# Entity Relationships:
+#   - Person/Organization → schema:homeLocation/schema:location → City
+#   - Person/Organization → schema:address → PostalAddress (detailed address)
+#   - IPAddress → clair:connectedFrom → City/State
+#   - Place → schema:containedInPlace → Parent Place
+#   - Place → schema:geo → GeoCoordinates (for D3 geo visualization)
+
+### Place Properties
+
+clair:placeCode a rdf:Property ;
+    schema:domainIncludes schema:Place ;
+    schema:rangeIncludes xsd:string ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "place code" ;
+    rdfs:comment "Unique code for the place (e.g., kr, kr_seoul, kr_seoul_gangnam)." .
+
+clair:zoneType a rdf:Property ;
+    schema:domainIncludes schema:Place ;
+    schema:rangeIncludes xsd:string ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "zone type" ;
+    rdfs:comment "Zone classification for the district (e.g., 강남권, 서북권)." .
+
+### PostalAddress Extension
+
+clair:addressSubLocality a rdf:Property ;
+    schema:domainIncludes schema:PostalAddress ;
+    schema:rangeIncludes xsd:string ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "address sub-locality" ;
+    rdfs:comment "Sub-locality name (읍/면/동, neighborhood). Korea: 역삼동, US: Mission District. Not in schema.org standard." .
+
+### Place Relationship Properties
+
+clair:connectedFrom a rdf:Property ;
+    schema:domainIncludes clair:IPAddress ;
+    schema:rangeIncludes schema:City, schema:State ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "connected from" ;
+    rdfs:comment "City or region-level place from which an IP address connection originates." .
+
+# ==============================================================================
+# IPAddress (IP tracking for KYC)
+# ==============================================================================
+
+### IPAddress
+clair:IPAddress a rdfs:Class ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "IP Address" ;
+    rdfs:comment "IP address information for tracking user transactions and activities." ;
+    rdfs:subClassOf schema:Intangible .
+
+### IPAddress Properties
+
+clair:ipAddress a rdf:Property ;
+    schema:domainIncludes clair:IPAddress ;
+    schema:rangeIncludes xsd:string ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "IP address" ;
+    rdfs:comment "The IP address string (e.g., 192.168.1.100)." .
+
+clair:ipLocation a rdf:Property ;
+    schema:domainIncludes clair:IPAddress ;
+    schema:rangeIncludes schema:PostalAddress ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "IP location" ;
+    rdfs:comment "Geographic location associated with the IP address (PostalAddress)." .
+
+clair:networkAddress a rdf:Property ;
+    schema:domainIncludes clair:IPAddress ;
+    schema:rangeIncludes xsd:string ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "network address" ;
+    rdfs:comment "Network address of the IP (e.g., 192.168.1.0)." .
+
+clair:ipClass a rdf:Property ;
+    schema:domainIncludes clair:IPAddress ;
+    schema:rangeIncludes xsd:keyword ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "IP class" ;
+    rdfs:comment "IP address class (A, B, C)." .
+
+### IPNetworkAddress
+
+clair:IPNetworkAddress a rdfs:Class ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "IP Network Address" ;
+    rdfs:comment "Represents a network address range that contains multiple IP addresses." ;
+    rdfs:subClassOf schema:StructuredValue .
+
+clair:belongsTo a rdf:Property ;
+    schema:domainIncludes clair:IPAddress ;
+    schema:rangeIncludes clair:IPNetworkAddress ;
+    schema:isPartOf <https://clairx.ai> ;
+    rdfs:label "belongs to" ;
+    rdfs:comment "The network address range this IP address belongs to." .
+

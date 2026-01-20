@@ -1,0 +1,164 @@
+[
+  {
+    "_comment": "ServiceUser 샘플 - Upbit 사용자 001",
+    "entity_id": "https://clairx.ai/ServiceUser/upbit/upbit_user_001",
+    "entity_type": "https://clairx.ai/ServiceUser",
+    "graph": "https://clairx.ai/graph/kyc/korea",
+    "predicates": [
+      {
+        "name": "identifier",
+        "value_keyword": "https://clairx.ai/ServiceUser/upbit/upbit_user_001"
+      },
+      {
+        "name": "schema:name",
+        "value_keyword": "홍영수"
+      },
+      {
+        "name": "clair:userId",
+        "value_keyword": "upbit_user_001"
+      },
+      {
+        "name": "schema:homeLocation",
+        "value_uri": "https://clairx.ai/Place/seoul_gangdong"
+      },
+      {
+        "name": "schema:worksFor",
+        "value_uri": "https://clairx.ai/Organization/finance_group"
+      },
+      {
+        "name": "schema:memberOf",
+        "value_uri": "https://clairx.ai/Service/upbit"
+      },
+      {
+        "name": "clair:hasBlockchainAccount",
+        "value_uri": "https://clairx.ai/BlockchainAccount/evm.1/0x31228cd6b4318805cc7135362e86a98f874c42cb"
+      },
+      {
+        "name": "clair:hasBlockchainAccount",
+        "value_uri": "https://clairx.ai/BlockchainAccount/evm.1/0xbf4819bebdab24128209f444ec62e9241a1b284c"
+      }
+    ],
+    "sort_order": "000000000000000000000000000000000000",
+    "updated_at": "2025-10-24T06:58:26.975904+00:00"
+  },
+  {
+    "_comment": "ServiceUser 샘플 - Upbit 사용자 002",
+    "entity_id": "https://clairx.ai/ServiceUser/upbit/upbit_user_002",
+    "entity_type": "https://clairx.ai/ServiceUser",
+    "graph": "https://clairx.ai/graph/kyc/korea",
+    "predicates": [
+      {
+        "name": "identifier",
+        "value_keyword": "https://clairx.ai/ServiceUser/upbit/upbit_user_002"
+      },
+      {
+        "name": "schema:name",
+        "value_keyword": "황예진"
+      },
+      {
+        "name": "clair:userId",
+        "value_keyword": "upbit_user_002"
+      },
+      {
+        "name": "schema:homeLocation",
+        "value_uri": "https://clairx.ai/Place/seoul_yeongdeungpo"
+      },
+      {
+        "name": "schema:worksFor",
+        "value_uri": "https://clairx.ai/Organization/startup_inc"
+      },
+      {
+        "name": "schema:memberOf",
+        "value_uri": "https://clairx.ai/Service/upbit"
+      },
+      {
+        "name": "clair:hasBlockchainAccount",
+        "value_uri": "https://clairx.ai/BlockchainAccount/evm.1/0x1dc604e2ac23513b77dd6c59d78532c5f255be48"
+      },
+      {
+        "name": "clair:hasBlockchainAccount",
+        "value_uri": "https://clairx.ai/BlockchainAccount/evm.1/0xbed03239b3180534e374729c889aee3b0d08c2ca"
+      },
+      {
+        "name": "clair:hasBlockchainAccount",
+        "value_uri": "https://clairx.ai/BlockchainAccount/evm.1/0x26d76398d7572d8c74f39c30804093d9c2231b31"
+      }
+    ],
+    "sort_order": "000000000000000000000000000000000000",
+    "updated_at": "2025-10-24T06:58:26.975942+00:00"
+  },
+  {
+    "_comment": "Place 샘플 - 서울 강남구",
+    "entity_id": "https://clairx.ai/Place/seoul_gangnam",
+    "entity_type": "https://clairx.ai/Place",
+    "graph": "https://clairx.ai/graph/kyc/korea",
+    "predicates": [
+      {
+        "name": "identifier",
+        "value_keyword": "https://clairx.ai/Place/seoul_gangnam"
+      },
+      {
+        "name": "schema:name",
+        "value_keyword": "서울시 강남구"
+      },
+      {
+        "name": "schema:addressRegion",
+        "value_keyword": "서울특별시"
+      },
+      {
+        "name": "schema:addressLocality",
+        "value_keyword": "강남구"
+      }
+    ],
+    "sort_order": "000000000000000000000000000000000000",
+    "updated_at": "2025-10-24T06:58:26.929702+00:00"
+  },
+  {
+    "_comment": "Organization 샘플 - 테크코프",
+    "entity_id": "https://clairx.ai/Organization/tech_corp",
+    "entity_type": "https://clairx.ai/Organization",
+    "graph": "https://clairx.ai/graph/kyc/korea",
+    "predicates": [
+      {
+        "name": "identifier",
+        "value_keyword": "https://clairx.ai/Organization/tech_corp"
+      },
+      {
+        "name": "schema:name",
+        "value_keyword": "테크코프 주식회사"
+      },
+      {
+        "name": "schema:industry",
+        "value_keyword": "IT"
+      }
+    ],
+    "sort_order": "000000000000000000000000000000000000",
+    "updated_at": "2025-10-24T06:58:26.929852+00:00"
+  },
+  {
+    "_comment": "Service 샘플 - 업비트",
+    "entity_id": "https://clairx.ai/Service/upbit",
+    "entity_type": "https://clairx.ai/Service",
+    "graph": "https://clairx.ai/graph/kyc/korea",
+    "predicates": [
+      {
+        "name": "identifier",
+        "value_keyword": "https://clairx.ai/Service/upbit"
+      },
+      {
+        "name": "schema:name",
+        "value_keyword": "업비트"
+      },
+      {
+        "name": "schema:serviceType",
+        "value_keyword": "Cryptocurrency Exchange"
+      },
+      {
+        "name": "schema:provider",
+        "value_keyword": "두나무"
+      }
+    ],
+    "sort_order": "000000000000000000000000000000000000",
+    "updated_at": "2025-10-24T06:58:26.930099+00:00"
+  }
+]

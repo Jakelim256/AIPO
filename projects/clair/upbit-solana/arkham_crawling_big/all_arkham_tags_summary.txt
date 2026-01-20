@@ -1,0 +1,25 @@
+=== Arkham 태그 추출 통계 ===
+생성 시간: 2025-11-27T20:26:47.274926
+
+총 태그가 있는 주소: 253개
+생성된 Custom Tag: 253개
+
+=== 카테고리별 분포 ===
+DEX: 130개
+CEX: 87개
+DEPOSIT: 26개
+OTHER: 4개
+MEME: 3개
+DEX-AGGREGATOR: 3개
+
+=== 상위 10개 Entity ===
+Upbit: 87개
+Raydium: 40개
+Orca: 39개
+Meteora (Prev. Mercurial): 18개
+HumidiFi: 13개
+Phoenix: 4개
+Byreal: 4개
+ZeroFi: 3개
+SolFi (Ellipsis Labs) : 3개
+Tessera V: 3개

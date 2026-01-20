@@ -1,0 +1,225 @@
+{
+  "description": "Solana blockchain data examples from Elasticsearch (Ontology format)",
+  "native_sol_example": {
+    "description": "Native SOL transfer - sender/recipient addresses are Owner Addresses",
+    "entity": {
+      "entity_id": "https://clairx.ai/BlockchainTransferAction/.solana/5pw1SPr6634orWK5W1h29HgRraEbUAY89ncAGTiaTXWkPuR1BADG2HvsVQgtAJBWibeFtKGfr3btmumBcsJygiA8/3/5",
+      "entity_type": "https://clairx.ai/BlockchainTransferAction",
+      "graph": "https://clairx.ai/graph/solana/mainnet",
+      "predicates": [
+        {
+          "name": "identifier",
+          "value_keyword": "https://clairx.ai/BlockchainTransferAction/.solana/5pw1SPr6634orWK5W1h29HgRraEbUAY89ncAGTiaTXWkPuR1BADG2HvsVQgtAJBWibeFtKGfr3btmumBcsJygiA8/3/5"
+        },
+        {
+          "name": "logIndex",
+          "value_long": 5
+        },
+        {
+          "name": "traceIndex",
+          "value_long": 3
+        },
+        {
+          "name": "transactionIndex",
+          "value_long": 490
+        },
+        {
+          "name": "endTime",
+          "value_date": "2025-11-26T19:08:57.000Z"
+        },
+        {
+          "name": "network",
+          "value_uri": "https://clairx.ai/BlockchainNetwork/.solana"
+        },
+        {
+          "name": "sentAmount.value",
+          "value_bigint": {
+            "v": "3069926",
+            "v1": 3069926,
+            "v2": 0,
+            "v3": 0,
+            "v4": 0,
+            "v5": 0
+          }
+        },
+        {
+          "name": "sentAmount.asset.sameAs",
+          "value_uri": "https://clairx.ai/NativeToken/.solana"
+        },
+        {
+          "name": "sentAmount.asset.decimals",
+          "value_long": 9
+        },
+        {
+          "name": "sentAmount.asset.symbol",
+          "value_keyword": "SOL"
+        },
+        {
+          "value_double": 0.42640890170745427,
+          "name": "sentAmount.fiatEquivalent.value"
+        },
+        {
+          "name": "sentAmount.fiatEquivalent.currency",
+          "value_keyword": "USD"
+        },
+        {
+          "name": "blockNumber",
+          "value_long": 382703480
+        },
+        {
+          "name": "transactionId",
+          "value_keyword": "5pw1SPr6634orWK5W1h29HgRraEbUAY89ncAGTiaTXWkPuR1BADG2HvsVQgtAJBWibeFtKGfr3btmumBcsJygiA8"
+        },
+        {
+          "name": "blockTimestamp",
+          "value_date": "2025-11-26T19:08:57.000Z"
+        },
+        {
+          "name": "transaction",
+          "value_uri": "https://clairx.ai/BlockchainTransaction/.solana/5pw1SPr6634orWK5W1h29HgRraEbUAY89ncAGTiaTXWkPuR1BADG2HvsVQgtAJBWibeFtKGfr3btmumBcsJygiA8"
+        },
+        {
+          "name": "recipient.sameAs",
+          "value_uri": "https://clairx.ai/BlockchainAccount/.solana/A9mTBrFPvR1hRDA2hWcLVdgiAkfHBfH4KGTx8fMDBY2z"
+        },
+        {
+          "name": "recipient.network",
+          "value_uri": "https://clairx.ai/BlockchainNetwork/.solana"
+        },
+        {
+          "name": "recipient.accountAddress",
+          "value_keyword": "A9mTBrFPvR1hRDA2hWcLVdgiAkfHBfH4KGTx8fMDBY2z"
+        },
+        {
+          "name": "recipient.accountType",
+          "value_keyword": "https://clairx.ai/EOA"
+        },
+        {
+          "name": "sender.sameAs",
+          "value_uri": "https://clairx.ai/BlockchainAccount/.solana/J295PKdqTcpUsDbrpEdxpttM9DiDwwGi4hr1aovL1wVe"
+        },
+        {
+          "name": "sender.network",
+          "value_uri": "https://clairx.ai/BlockchainNetwork/.solana"
+        },
+        {
+          "name": "sender.accountAddress",
+          "value_keyword": "J295PKdqTcpUsDbrpEdxpttM9DiDwwGi4hr1aovL1wVe"
+        },
+        {
+          "name": "sender.accountType",
+          "value_keyword": "https://clairx.ai/EOA"
+        }
+      ],
+      "sort_order": "000382703480000004900000000300000005",
+      "updated_at": "2025-11-27T13:17:18.871710+00:00"
+    }
+  },
+  "spl_token_example": {
+    "description": "SPL Token transfer - sender/recipient addresses are Token Account addresses (need Owner lookup)",
+    "entity": {
+      "entity_id": "https://clairx.ai/BlockchainTransferAction/.solana/347U4tFuWqkH5khCrFAjY5EmGgFm66eAzpLeFVW8qk8aZEF7ufhs7Az3kSGMzdbnXPKSnunwz21S13SK6Jv3qA6X/4/2",
+      "entity_type": "https://clairx.ai/BlockchainTransferAction",
+      "graph": "https://clairx.ai/graph/solana/mainnet",
+      "predicates": [
+        {
+          "name": "identifier",
+          "value_keyword": "https://clairx.ai/BlockchainTransferAction/.solana/347U4tFuWqkH5khCrFAjY5EmGgFm66eAzpLeFVW8qk8aZEF7ufhs7Az3kSGMzdbnXPKSnunwz21S13SK6Jv3qA6X/4/2"
+        },
+        {
+          "name": "logIndex",
+          "value_long": 2
+        },
+        {
+          "name": "traceIndex",
+          "value_long": 4
+        },
+        {
+          "name": "transactionIndex",
+          "value_long": 1517
+        },
+        {
+          "name": "endTime",
+          "value_date": "2025-11-26T19:12:10.000Z"
+        },
+        {
+          "name": "network",
+          "value_uri": "https://clairx.ai/BlockchainNetwork/.solana"
+        },
+        {
+          "name": "sentAmount.value",
+          "value_bigint": {
+            "v": "65276970021",
+            "v1": 65276970021,
+            "v2": 0,
+            "v3": 0,
+            "v4": 0,
+            "v5": 0
+          }
+        },
+        {
+          "name": "sentAmount.asset.sameAs",
+          "value_uri": "https://clairx.ai/FungibleToken/.solana/6T8eD2RZCVAXoEf4ZJ7BfMyn3fNDqdPovXafVThkNsVd"
+        },
+        {
+          "name": "sentAmount.asset.decimals",
+          "value_long": 0
+        },
+        {
+          "name": "sentAmount.asset.symbol",
+          "value_keyword": ""
+        },
+        {
+          "name": "blockNumber",
+          "value_long": 382703983
+        },
+        {
+          "name": "transactionId",
+          "value_keyword": "347U4tFuWqkH5khCrFAjY5EmGgFm66eAzpLeFVW8qk8aZEF7ufhs7Az3kSGMzdbnXPKSnunwz21S13SK6Jv3qA6X"
+        },
+        {
+          "name": "blockTimestamp",
+          "value_date": "2025-11-26T19:12:10.000Z"
+        },
+        {
+          "name": "transaction",
+          "value_uri": "https://clairx.ai/BlockchainTransaction/.solana/347U4tFuWqkH5khCrFAjY5EmGgFm66eAzpLeFVW8qk8aZEF7ufhs7Az3kSGMzdbnXPKSnunwz21S13SK6Jv3qA6X"
+        },
+        {
+          "name": "recipient.sameAs",
+          "value_uri": "https://clairx.ai/BlockchainAccount/.solana/E2Nx8oUg6rqFy7DN32AqX8dH6cosQrtf8kE2ynenM1ZL"
+        },
+        {
+          "name": "recipient.network",
+          "value_uri": "https://clairx.ai/BlockchainNetwork/.solana"
+        },
+        {
+          "name": "recipient.accountAddress",
+          "value_keyword": "E2Nx8oUg6rqFy7DN32AqX8dH6cosQrtf8kE2ynenM1ZL"
+        },
+        {
+          "name": "recipient.accountType",
+          "value_keyword": "https://clairx.ai/EOA"
+        },
+        {
+          "name": "sender.sameAs",
+          "value_uri": "https://clairx.ai/BlockchainAccount/.solana/FYMbASWohALirbvHqcrrXCfSQwPpTgLiRcW8tqDa42Zi"
+        },
+        {
+          "name": "sender.network",
+          "value_uri": "https://clairx.ai/BlockchainNetwork/.solana"
+        },
+        {
+          "name": "sender.accountAddress",
+          "value_keyword": "FYMbASWohALirbvHqcrrXCfSQwPpTgLiRcW8tqDa42Zi"
+        },
+        {
+          "name": "sender.accountType",
+          "value_keyword": "https://clairx.ai/EOA"
+        }
+      ],
+      "sort_order": "000382703983000015170000000400000002",
+      "updated_at": "2025-11-27T13:13:25.730891+00:00"
+    }
+  }
+}

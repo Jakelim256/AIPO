@@ -1,0 +1,450 @@
+{
+  "summary": {
+    "total_wallets": 53,
+    "hot_wallets": 53,
+    "deposit_wallets": 0,
+    "source": "Arkham Team Data Service Result.json",
+    "note": "Owner 주소 기준으로 실제 지갑만 추출"
+  },
+  "hot_wallets": [
+    {
+      "address": "rGwS4qpCnMX77pH7LdmEFZNQwQZGdGzAYZNVAbD2XKS",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 3,
+      "token_accounts": [
+        "FwCqDisrUywjWWAxG39uq9SxrYiQfTYrNChrCp28x2nX",
+        "7eTN5ztspKXRDzSftkaXriuKPCdHBZdwcciBDTRe26CM"
+      ]
+    },
+    {
+      "address": "FwrAabr7WXxbBE4SgAxcYyHaXE6jAZfB15n9LJzWXL8D",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 2,
+      "token_accounts": []
+    },
+    {
+      "address": "G73P83eRTVKd5wBN3MLisUXbcaWDvXRSJf7zdgWNiGhY",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 2,
+      "token_accounts": [
+        "4CJ2ru3p47WJsJfKpW74jMGbD3NnoH3rYtdC6iR3FH8m"
+      ]
+    },
+    {
+      "address": "FcLjuYdbEg4FCZon6Xoo9bD5WuKu7SFbTLvmpeg3BYAp",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 2,
+      "token_accounts": [
+        "D5fJoGew9BLJWcW6QXMMCtV7UTXpe6PhAgBcM5R1Yu4Z"
+      ]
+    },
+    {
+      "address": "G9HuxkpDPaVNVtwfRBFfR72B2UV2NZ7b76DSdiGEZzeV",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 2,
+      "token_accounts": [
+        "2Hj7kiJT6tf8oUmev4CofFtpKppnoEiErzXGdB8AGbAJ"
+      ]
+    },
+    {
+      "address": "HrPuk7pobcxTTSp9iJHYFt4JwJ6XbcxXKLpPYamCjWaU",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 2,
+      "token_accounts": [
+        "3F4aAyqAGDJTuEg6GyNGppWneMhc1nLPFYViz6Tg9wuS"
+      ]
+    },
+    {
+      "address": "G8dczEHraRNTmiHZTnLdarcrVh4qcRYjqzCt8yfzVwCW",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 2,
+      "token_accounts": [
+        "8bQPGbtrunVibgZbcgJw989RNiXAoYdNtLiujbbB2kRX"
+      ]
+    },
+    {
+      "address": "DHZqB3WJRGWHkXqWGsw8FtkzUiB8NWEK8K9CobkSwWDw",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 2,
+      "token_accounts": [
+        "AYbCrhgrPzM5kZCAnbNTYZnuGL5vmzBxzKN4hzaixrNE"
+      ]
+    },
+    {
+      "address": "4fmfBCgMcTTS4TwSLfpQt87bekJypp863euatzcetNAa",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 2,
+      "token_accounts": [
+        "GENDRqu7Ev7HmQviAW5vbhNGeDWefWG2sADcTyNR2Um3"
+      ]
+    },
+    {
+      "address": "CExPvJJ9s5pybR96cMcUDHXoxojia7Lci7vSg99Dy515",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 2,
+      "token_accounts": [
+        "C3nZjiTkjgY84ZpJXpEUhFWt7Xe2teXHewkMrpu8EES3"
+      ]
+    },
+    {
+      "address": "5fHmDxde1b6MsCofCWVwGqGkXobatVM94YVBnbPhQx4o",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 2,
+      "token_accounts": [
+        "AHEfDw6oBm6bHZuUzXRmLmkKMTxGZttpaUFuEqsxZC2z"
+      ]
+    },
+    {
+      "address": "9T7SXMzeNhpjehE3q83qzGctPJbf5FwQsK2e2JWwSWA9",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 2,
+      "token_accounts": [
+        "Fhs2Hds3MNZKPt3g48tZzYH4khbqaop2fpMV5dBSYou2"
+      ]
+    },
+    {
+      "address": "6W1msLLpSwemMcHdyrRperUbJDZsqBruVjzDyBbfyhzA",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 2,
+      "token_accounts": [
+        "9syztACedkrrSq9GNVDguXh4HH8TgRUB38UwLU7JURuu"
+      ]
+    },
+    {
+      "address": "5AD1y8BnZbJvNR4MBd8QDE2p5d2aX3uWq8ciCgpWBRh3",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 2,
+      "token_accounts": [
+        "8tC58LmK4f5stZWiMksUQA414Ak6BGNuuobmdSX1PWhC"
+      ]
+    },
+    {
+      "address": "BN67uJuFGVYBnssf8GkYLq3m7u2TbBeuBuu9Fz5YvneL",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 2,
+      "token_accounts": [
+        "8gzGuURwdUECyJQ4viGJfzJhxwcPWse6HZ2dnBiqTnU1"
+      ]
+    },
+    {
+      "address": "6aGCDGHahjF9uW9qJFJabbyMoEk8STfXgdDpptnUFUcf",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 2,
+      "token_accounts": [
+        "HtjLjkBMivB1n9FRdxeQoVE6oxsySdNZJrHVyZTxBTfM"
+      ]
+    },
+    {
+      "address": "49dtr9MTGLuFJNZr5GaTfdsQ1y2VJSjhndn3xyehjMVG",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 2,
+      "token_accounts": [
+        "2ZsVSdyRypw8K9Wz5917K8gwmMWudnEZ9einzVtGdBpk"
+      ]
+    },
+    {
+      "address": "82s3CRh3PwEakgzCTi3ZYK4akVikwgwTFmh8Ps3rYfRj",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 2,
+      "token_accounts": [
+        "BAGa7KzKwqt78arYSY3YDxGRhDtYcLH11SCzey3ni6jG"
+      ]
+    },
+    {
+      "address": "BV3BwgUGFsnbiTPE44LDvVi3UoFMh1g6u1i1duvLYFjV",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 2,
+      "token_accounts": [
+        "EVxxLSuvJ8mYEbQuC8c9mWGxjBaGwAZe1TjmaGhZG9o9"
+      ]
+    },
+    {
+      "address": "9v97TuJ4oko7SBAoH6rmPppZn7ohweCtmJ38xZoxXsaD",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 2,
+      "token_accounts": [
+        "J4iohzrVaH8hWkae4tQVYuyDDaqZoC6W6Rk3aoydQpJw"
+      ]
+    },
+    {
+      "address": "EW2PNV4agoVMcRo9KsQuppwDjoaYqxRPSt1h3EDJyF1",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 2,
+      "token_accounts": [
+        "3ZCRVTMYrvgYJA5CBY8sKjNxNZLn75pCkvWpr9SqLMm1"
+      ]
+    },
+    {
+      "address": "GzmKsH7SbaAMjRRSQBp9BifjuVCbw1oPfbf9HVFZbq9L",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 1,
+      "token_accounts": [
+        "AvwWmKf1FcBbnhHEA2ECqxi2VQcJWdnAogYVTRoYc3Vq"
+      ]
+    },
+    {
+      "address": "JBNKvFeC53r87fTBE7bRGZ9r1z5i6kws7m6VUXr1ZVUw",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 1,
+      "token_accounts": [
+        "C6XMNUnBrT65oFi6sGKnuXpzumd76oRdGTc9ZbrudHax"
+      ]
+    },
+    {
+      "address": "GvGLucinAujeSHFbhRpBLzXP8PReocgs8FVX8JRhikwQ",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 1,
+      "token_accounts": [
+        "8A4PTpL7vZbp2W6zW3A6VigUrYK9PxoCv9JczDNG4Vgd"
+      ]
+    },
+    {
+      "address": "FX4SmTiqddZ8j8RHa3Tm6rEf2HT1vYexVzfwWhzfzRD4",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 1,
+      "token_accounts": [
+        "7MPaj12HJrKCsgWTryR74NU1ofiERDst7gomPTNf5wuB"
+      ]
+    },
+    {
+      "address": "FuEKCLhXvcLM6N6vXSstyW2wtaeRCwxdbomjH7Z5mGex",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 1,
+      "token_accounts": [
+        "GREXKjA4QL8ss2qTrZPLve1d3v3YUANTsw6ZdvmZP2wd"
+      ]
+    },
+    {
+      "address": "BNyrVkK1PcoaNh6oPB6JNfGo4KVmyTffWVHrLR9NUbhw",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 1,
+      "token_accounts": [
+        "HxodVQpogHbJ5o3iXsLuUvEpW6921NsZFjpVdn3hD45Y"
+      ]
+    },
+    {
+      "address": "Fpt5X536ovnkDNWHehtBmQTR57fiJGoFcNbKHJgNQiTK",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 1,
+      "token_accounts": [
+        "8A9YX9SxyRzUynYcAMtCmovpVrkxEaSgi9qe7pXRSd7u"
+      ]
+    },
+    {
+      "address": "4uvZv2g6ZfRre6VLNCsLyu7GMZ7GAYEjoVv2wCDfx2f4",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 1,
+      "token_accounts": [
+        "DAoDXdd8zkBL2F1dcXANQFViRwjv5Ucmjz89f7e1kw4A"
+      ]
+    },
+    {
+      "address": "3upGhmciwPBbE3KdfgUup1XACgjiZZ4YPMeK3vmq51T2",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 1,
+      "token_accounts": [
+        "AQ4Gf2xRdB3nVPbTG216uCeeUy7mCFx1woGD3v4ZW9CC"
+      ]
+    },
+    {
+      "address": "BYLe7wEg6bnZL3bgqTnh8HFzJ4xg2DcVPGeBg3nhvqYV",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 1,
+      "token_accounts": [
+        "5yDFdcunBqhBYFve2oueMJn4m71nNJmhEC12kv2VL7qr"
+      ]
+    },
+    {
+      "address": "5q1a4aW7v1bxX5XC1XqcLnYxmzUoWQqzkKjKC5mRMUG9",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 1,
+      "token_accounts": [
+        "4mfF9QL8mQDLvE3RvTyGz1Ux68vbY5TZErRE3e764GXc"
+      ]
+    },
+    {
+      "address": "6Z3wdR1q6MLPqDub7enVZ2NEjf9m7MpnXHnjbXiBNR9t",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 1,
+      "token_accounts": [
+        "4nWykzTtXtRVtTQvjFYxmu7egKrKpZMrdXqDgyf2ANhF"
+      ]
+    },
+    {
+      "address": "3w9WHxJkQ2hskRh46UrYFhUkQDLk7nY7Yvs8MtV9t3kN",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 1,
+      "token_accounts": [
+        "222EXSPFG7o62be9vPZhFMHLnYAeYenyu32wFGTRvVDD"
+      ]
+    },
+    {
+      "address": "836euAuAeEWdjHFZ87vKhR6n4Vu1V22yMvj1MyzCdVU3",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 1,
+      "token_accounts": []
+    },
+    {
+      "address": "6VGNcrNuhwCwWZDQoA9QoyJxKtb4FEGLnieScUnLbeKJ",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 1,
+      "token_accounts": []
+    },
+    {
+      "address": "FfNbZZSMzNvJTwC33NT2fi61vQJ5YUvREfukvVyYTQab",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 1,
+      "token_accounts": []
+    },
+    {
+      "address": "WR87TKyUfMDzGojFvRxq2f1xf7Jcgkvoc7Z2tDVLHdY",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 1,
+      "token_accounts": []
+    },
+    {
+      "address": "VkSqidhvaUGxXm9pr86hNaNNs8QgdvpdqeA1pkKuQjp",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 1,
+      "token_accounts": []
+    },
+    {
+      "address": "FQz71kJA22skWHLkuWcdDKjRZH3sKGLtSprRMwbMfMW5",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 1,
+      "token_accounts": []
+    },
+    {
+      "address": "2YERiDP8JqbmKDDUhPQtEfWozafQm1cdwi6KrmYo2app",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 1,
+      "token_accounts": []
+    },
+    {
+      "address": "3jn81xbBK95zf5A1K4jRMzTicWxKM6X8BzYWzhPtFjuF",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 1,
+      "token_accounts": []
+    },
+    {
+      "address": "EUgs4XiNiojcJzjeyTNJPM7kLTtyRsoteSn4etmFB9oK",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 1,
+      "token_accounts": []
+    },
+    {
+      "address": "2kmT6TAgwy2aPt4wtiSmmosyTZ8kVRSXwXxtbgJ8QfLM",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 1,
+      "token_accounts": []
+    },
+    {
+      "address": "6mearRPb9Bma9Ad9wCKnGtVbTeqDyZQ6PPxDRpBUNdJU",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 1,
+      "token_accounts": []
+    },
+    {
+      "address": "ExB8m6GpZ7hg8NjSDDoEsg6U4XSvWUVD3wLfTLd51xXY",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 1,
+      "token_accounts": []
+    },
+    {
+      "address": "BJGyq6BDtn4KXrGr1yfBuCXyxToP6CWfA4sYRyDPSEq4",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 1,
+      "token_accounts": []
+    },
+    {
+      "address": "8jjpnSUhm5UYghznhcdkwwEUFyke6z5TchHEtUUgW8hX",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 1,
+      "token_accounts": []
+    },
+    {
+      "address": "GKE7UM8kkyNxgLiEAaENCF2LPr4JwYBtBzn1to37VpB1",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 1,
+      "token_accounts": []
+    },
+    {
+      "address": "Ahgd7ZczsP6XcWuhsF1Hn7i9W31uHMMPkmffrALL7ers",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 1,
+      "token_accounts": []
+    },
+    {
+      "address": "GBmvrqu7awarRom3zYN6q2oEueqv7vFreJABEVyoEa4A",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 1,
+      "token_accounts": []
+    },
+    {
+      "address": "A5QtrjyeJLZ62HqSZAmiqAboiBJZX3eQbCe4QSLBGXXN",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 1,
+      "token_accounts": []
+    },
+    {
+      "address": "2nE99H3e9gfbxKaGodnTwixMgZwgTtKg45aoCFwdEfJS",
+      "label": "Hot Wallet",
+      "entity": "Upbit",
+      "transactions": 1,
+      "token_accounts": []
+    }
+  ],
+  "deposit_wallets": []
+}

@@ -1,0 +1,157 @@
+{
+    "took": 4,
+    "timed_out": false,
+    "_shards": {
+        "total": 1,
+        "successful": 1,
+        "skipped": 0,
+        "failed": 0
+    },
+    "hits": {
+        "total": {
+            "value": 10000,
+            "relation": "gte"
+        },
+        "max_score": 1.0,
+        "hits": [
+            {
+                "_index": "bitcoin_mainnet_account_asset_movement_sample",
+                "_id": "https://clairx.ai/AccountAssetMovementInTransaction/.bitcoin/882176/1020/12aiuC1uz8YtXiorHuy3V2pEKDhxGhogr4/-1/-1/-1",
+                "_score": 1.0,
+                "_source": {
+                    "entity_id": "https://clairx.ai/AccountAssetMovementInTransaction/.bitcoin/882176/1020/12aiuC1uz8YtXiorHuy3V2pEKDhxGhogr4/-1/-1/-1",
+                    "entity_type": "https://clairx.ai/AccountAssetMovementInTransaction",
+                    "graph": "https://clairx.ai/graph/bitcoin/mainnet",
+                    "predicates": [
+                        {
+                            "name": "identifier",
+                            "value_keyword": "https://clairx.ai/AccountAssetMovementInTransaction/.bitcoin/882176/1020/12aiuC1uz8YtXiorHuy3V2pEKDhxGhogr4/-1/-1/-1"
+                        },
+                        {
+                            "name": "network",
+                            "value_uri": "https://clairx.ai/BlockchainNetwork/.bitcoin"
+                        },
+                        {
+                            "name": "transactionId",
+                            "value_keyword": "4b612c1cba2c9aeee2039146613984a556dc3347cc4f0766a428d35f90fd7f60"
+                        },
+                        {
+                            "name": "blockNumber",
+                            "value_long": 882176
+                        },
+                        {
+                            "name": "blockTimestamp",
+                            "value_date": "2025-02-03T18:49:13.000Z"
+                        },
+                        {
+                            "name": "accountAddress",
+                            "value_keyword": "12aiuC1uz8YtXiorHuy3V2pEKDhxGhogr4"
+                        },
+                        {
+                            "name": "sentAmount.value",
+                            "value_bigint": {
+                                "v": "25551",
+                                "v1": 25551,
+                                "v2": 0,
+                                "v3": 0,
+                                "v4": 0,
+                                "v5": 0
+                            }
+                        },
+                        {
+                            "name": "sentAmount.asset.sameAs",
+                            "value_uri": "https://clairx.ai/NativeToken/.bitcoin"
+                        },
+                        {
+                            "name": "sentAmount.asset.decimals",
+                            "value_long": 8
+                        },
+                        {
+                            "name": "sentAmount.asset.symbol",
+                            "value_keyword": "BTC"
+                        },
+                        {
+                            "value_double": 24.942539031772622,
+                            "name": "sentAmount.fiatEquivalent.value"
+                        },
+                        {
+                            "name": "sentAmount.fiatEquivalent.currency",
+                            "value_keyword": "USD"
+                        }
+                    ],
+                    "sort_order": "000000882176000010200000000000000000000000000000000000000000012aiuC1uz8YtXiorHuy3V2pEKDhxGhogr40000000000000000000000000000",
+                    "updated_at": "2025-09-22T09:09:57.709646+00:00"
+                }
+            },
+            {
+                "_index": "bitcoin_mainnet_account_asset_movement_sample",
+                "_id": "https://clairx.ai/AccountAssetMovementInTransaction/.bitcoin/882176/1020/13N9o8SB7hHb12reweuqLKVYvxUkWChYWU/-1/-1/-1",
+                "_score": 1.0,
+                "_source": {
+                    "entity_id": "https://clairx.ai/AccountAssetMovementInTransaction/.bitcoin/882176/1020/13N9o8SB7hHb12reweuqLKVYvxUkWChYWU/-1/-1/-1",
+                    "entity_type": "https://clairx.ai/AccountAssetMovementInTransaction",
+                    "graph": "https://clairx.ai/graph/bitcoin/mainnet",
+                    "predicates": [
+                        {
+                            "name": "identifier",
+                            "value_keyword": "https://clairx.ai/AccountAssetMovementInTransaction/.bitcoin/882176/1020/13N9o8SB7hHb12reweuqLKVYvxUkWChYWU/-1/-1/-1"
+                        },
+                        {
+                            "name": "network",
+                            "value_uri": "https://clairx.ai/BlockchainNetwork/.bitcoin"
+                        },
+                        {
+                            "name": "transactionId",
+                            "value_keyword": "4b612c1cba2c9aeee2039146613984a556dc3347cc4f0766a428d35f90fd7f60"
+                        },
+                        {
+                            "name": "blockNumber",
+                            "value_long": 882176
+                        },
+                        {
+                            "name": "blockTimestamp",
+                            "value_date": "2025-02-03T18:49:13.000Z"
+                        },
+                        {
+                            "name": "accountAddress",
+                            "value_keyword": "13N9o8SB7hHb12reweuqLKVYvxUkWChYWU"
+                        },
+                        {
+                            "name": "sentAmount.value",
+                            "value_bigint": {
+                                "v": "25560",
+                                "v1": 25560,
+                                "v2": 0,
+                                "v3": 0,
+                                "v4": 0,
+                                "v5": 0
+                            }
+                        },
+                        {
+                            "name": "sentAmount.asset.sameAs",
+                            "value_uri": "https://clairx.ai/NativeToken/.bitcoin"
+                        },
+                        {
+                            "name": "sentAmount.asset.decimals",
+                            "value_long": 8
+                        },
+                        {
+                            "name": "sentAmount.asset.symbol",
+                            "value_keyword": "BTC"
+                        },
+                        {
+                            "value_double": 24.951324709487224,
+                            "name": "sentAmount.fiatEquivalent.value"
+                        },
+                        {
+                            "name": "sentAmount.fiatEquivalent.currency",
+                            "value_keyword": "USD"
+                        }
+                    ],
+                    "sort_order": "000000882176000010200000000000000000000000000000000000000000013N9o8SB7hHb12reweuqLKVYvxUkWChYWU0000000000000000000000000000",
+                    "updated_at": "2025-09-22T09:17:56.981352+00:00"
+                }
+            }
+        ]
+    }
+}

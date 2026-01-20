@@ -1,0 +1,371 @@
+{
+    "took": 5,
+    "timed_out": false,
+    "_shards": {
+        "total": 1,
+        "successful": 1,
+        "skipped": 0,
+        "failed": 0
+    },
+    "hits": {
+        "total": {
+            "value": 10000,
+            "relation": "eq"
+        },
+        "max_score": 1.0,
+        "hits": [
+            {
+                "_index": "ethereum_mainnet_blockchain_trade_action__20250127_sample",
+                "_id": "https://clairx.ai/BlockchainTradeAction/evm.1/0x647b885164a36ced7905add9a1a6134f7437ad32078c4ed989b33770d1324b7b/-1/14",
+                "_score": 1.0,
+                "_source": {
+                    "entity_id": "https://clairx.ai/BlockchainTradeAction/evm.1/0x647b885164a36ced7905add9a1a6134f7437ad32078c4ed989b33770d1324b7b/-1/14",
+                    "entity_type": "https://clairx.ai/BlockchainTradeAction",
+                    "graph": "https://clairx.ai/graph/ethereum/mainnet",
+                    "predicates": [
+                        {
+                            "name": "identifier",
+                            "value_keyword": "https://clairx.ai/BlockchainTradeAction/evm.1/0x647b885164a36ced7905add9a1a6134f7437ad32078c4ed989b33770d1324b7b/-1/14"
+                        },
+                        {
+                            "name": "logIndex",
+                            "value_long": 14
+                        },
+                        {
+                            "name": "traceIndex",
+                            "value_long": -1
+                        },
+                        {
+                            "name": "transactionIndex",
+                            "value_long": 2
+                        },
+                        {
+                            "name": "endTime",
+                            "value_date": "2025-01-27T00:00:11.000Z"
+                        },
+                        {
+                            "name": "network",
+                            "value_uri": "https://clairx.ai/BlockchainNetwork/evm.1"
+                        },
+                        {
+                            "name": "executedBy.sameAs",
+                            "value_uri": "https://clairx.ai/BlockchainProtocolDeployment/evm.1/uniswap/0x9a772018fbd77fcd2d25657e5c547baff3fd7d16"
+                        },
+                        {
+                            "name": "executedBy.implements",
+                            "value_uri": "https://clairx.ai/DexProtocol/uniswap"
+                        },
+                        {
+                            "name": "executedBy.name",
+                            "value_string": "Uniswap"
+                        },
+                        {
+                            "name": "executedBy.version",
+                            "value_keyword": "v3"
+                        },
+                        {
+                            "name": "executedBy.contractAccount.sameAs",
+                            "value_uri": "https://clairx.ai/BlockchainAccount/evm.1/0x9a772018fbd77fcd2d25657e5c547baff3fd7d16"
+                        },
+                        {
+                            "name": "executedBy.contractAccount.accountAddress",
+                            "value_keyword": "0x9a772018fbd77fcd2d25657e5c547baff3fd7d16"
+                        },
+                        {
+                            "name": "executedBy.contractAccount.accountType",
+                            "value_keyword": "https://clairx.ai/CA"
+                        },
+                        {
+                            "name": "receivedAmount.value",
+                            "value_bigint": {
+                                "v": "3148066",
+                                "v1": 3148066,
+                                "v2": 0,
+                                "v3": 0,
+                                "v4": 0,
+                                "v5": 0
+                            }
+                        },
+                        {
+                            "name": "receivedAmount.asset.sameAs",
+                            "value_uri": "https://clairx.ai/FungibleToken/evm.1/0x2260fac5e5542a773aa44fbcfedf7c193bc2c599"
+                        },
+                        {
+                            "name": "receivedAmount.asset.decimals",
+                            "value_long": 8
+                        },
+                        {
+                            "name": "receivedAmount.asset.symbol",
+                            "value_keyword": "WBTC"
+                        },
+                        {
+                            "name": "receivedAmount.fiatEquivalent.value",
+                            "value_double": 3293.759366117452
+                        },
+                        {
+                            "name": "receivedAmount.fiatEquivalent.currency",
+                            "value_keyword": "USD"
+                        },
+                        {
+                            "name": "sentAmount.value",
+                            "value_bigint": {
+                                "v": "3226348435",
+                                "v1": 3226348435,
+                                "v2": 0,
+                                "v3": 0,
+                                "v4": 0,
+                                "v5": 0
+                            }
+                        },
+                        {
+                            "name": "sentAmount.asset.sameAs",
+                            "value_uri": "https://clairx.ai/FungibleToken/evm.1/0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+                        },
+                        {
+                            "name": "sentAmount.asset.decimals",
+                            "value_long": 6
+                        },
+                        {
+                            "name": "sentAmount.asset.symbol",
+                            "value_keyword": "USDC"
+                        },
+                        {
+                            "name": "sentAmount.fiatEquivalent.value",
+                            "value_double": 3225.9693092688385
+                        },
+                        {
+                            "name": "sentAmount.fiatEquivalent.currency",
+                            "value_keyword": "USD"
+                        },
+                        {
+                            "name": "transactionId",
+                            "value_keyword": "0x647b885164a36ced7905add9a1a6134f7437ad32078c4ed989b33770d1324b7b"
+                        },
+                        {
+                            "name": "blockTimestamp",
+                            "value_date": "2025-01-27T00:00:11.000Z"
+                        },
+                        {
+                            "name": "blockNumber",
+                            "value_long": 21712130
+                        },
+                        {
+                            "name": "transaction",
+                            "value_uri": "https://clairx.ai/BlockchainTransaction/evm.1/0x647b885164a36ced7905add9a1a6134f7437ad32078c4ed989b33770d1324b7b"
+                        },
+                        {
+                            "name": "recipient.sameAs",
+                            "value_uri": "https://clairx.ai/BlockchainAccount/evm.1/0x1f2f10d1c40777ae1da742455c65828ff36df387"
+                        },
+                        {
+                            "name": "recipient.network",
+                            "value_uri": "https://clairx.ai/BlockchainNetwork/evm.1"
+                        },
+                        {
+                            "name": "recipient.accountAddress",
+                            "value_keyword": "0x1f2f10d1c40777ae1da742455c65828ff36df387"
+                        },
+                        {
+                            "name": "recipient.accountType",
+                            "value_keyword": "https://clairx.ai/CA"
+                        },
+                        {
+                            "name": "sender.sameAs",
+                            "value_uri": "https://clairx.ai/BlockchainAccount/evm.1/0x1f2f10d1c40777ae1da742455c65828ff36df387"
+                        },
+                        {
+                            "name": "sender.network",
+                            "value_uri": "https://clairx.ai/BlockchainNetwork/evm.1"
+                        },
+                        {
+                            "name": "sender.accountAddress",
+                            "value_keyword": "0x1f2f10d1c40777ae1da742455c65828ff36df387"
+                        },
+                        {
+                            "name": "sender.accountType",
+                            "value_keyword": "https://clairx.ai/CA"
+                        }
+                    ],
+                    "sort_order": "000021712130000000020000000000000014",
+                    "updated_at": "2025-07-27T10:31:18.211219+00:00"
+                }
+            },
+            {
+                "_index": "ethereum_mainnet_blockchain_trade_action__20250127_sample",
+                "_id": "https://clairx.ai/BlockchainTradeAction/evm.1/0x7f2ea15a1215c49fba628c3566ad520c07644b7b484a2eb7df39d8c01ede1941/-1/48",
+                "_score": 1.0,
+                "_source": {
+                    "entity_id": "https://clairx.ai/BlockchainTradeAction/evm.1/0x7f2ea15a1215c49fba628c3566ad520c07644b7b484a2eb7df39d8c01ede1941/-1/48",
+                    "entity_type": "https://clairx.ai/BlockchainTradeAction",
+                    "graph": "https://clairx.ai/graph/ethereum/mainnet",
+                    "predicates": [
+                        {
+                            "name": "identifier",
+                            "value_keyword": "https://clairx.ai/BlockchainTradeAction/evm.1/0x7f2ea15a1215c49fba628c3566ad520c07644b7b484a2eb7df39d8c01ede1941/-1/48"
+                        },
+                        {
+                            "name": "logIndex",
+                            "value_long": 48
+                        },
+                        {
+                            "name": "traceIndex",
+                            "value_long": -1
+                        },
+                        {
+                            "name": "transactionIndex",
+                            "value_long": 3
+                        },
+                        {
+                            "name": "endTime",
+                            "value_date": "2025-01-27T00:00:11.000Z"
+                        },
+                        {
+                            "name": "network",
+                            "value_uri": "https://clairx.ai/BlockchainNetwork/evm.1"
+                        },
+                        {
+                            "name": "executedBy.sameAs",
+                            "value_uri": "https://clairx.ai/BlockchainProtocolDeployment/evm.1/uniswap/0x44f9469d0d5393d3a01a0d4fa14fe7713c1ad1f7"
+                        },
+                        {
+                            "name": "executedBy.implements",
+                            "value_uri": "https://clairx.ai/DexProtocol/uniswap"
+                        },
+                        {
+                            "name": "executedBy.name",
+                            "value_string": "Uniswap"
+                        },
+                        {
+                            "name": "executedBy.version",
+                            "value_keyword": "v3"
+                        },
+                        {
+                            "name": "executedBy.contractAccount.sameAs",
+                            "value_uri": "https://clairx.ai/BlockchainAccount/evm.1/0x44f9469d0d5393d3a01a0d4fa14fe7713c1ad1f7"
+                        },
+                        {
+                            "name": "executedBy.contractAccount.accountAddress",
+                            "value_keyword": "0x44f9469d0d5393d3a01a0d4fa14fe7713c1ad1f7"
+                        },
+                        {
+                            "name": "executedBy.contractAccount.accountType",
+                            "value_keyword": "https://clairx.ai/CA"
+                        },
+                        {
+                            "name": "receivedAmount.value",
+                            "value_bigint": {
+                                "v": "23302513879700923145514",
+                                "v1": 24716557521706282,
+                                "v2": 323387,
+                                "v3": 0,
+                                "v4": 0,
+                                "v5": 0
+                            }
+                        },
+                        {
+                            "name": "receivedAmount.asset.sameAs",
+                            "value_uri": "https://clairx.ai/FungibleToken/evm.1/0x419c4db4b9e25d6db2ad9691ccb832c8d9fda05e"
+                        },
+                        {
+                            "name": "receivedAmount.asset.decimals",
+                            "value_long": 18
+                        },
+                        {
+                            "name": "receivedAmount.asset.symbol",
+                            "value_keyword": "DRGN"
+                        },
+                        {
+                            "name": "receivedAmount.fiatEquivalent.value",
+                            "value_double": 2043.8550589857175
+                        },
+                        {
+                            "name": "receivedAmount.fiatEquivalent.currency",
+                            "value_keyword": "USD"
+                        },
+                        {
+                            "name": "sentAmount.value",
+                            "value_bigint": {
+                                "v": "730065064311206153",
+                                "v1": 9489123931926793,
+                                "v2": 10,
+                                "v3": 0,
+                                "v4": 0,
+                                "v5": 0
+                            }
+                        },
+                        {
+                            "name": "sentAmount.asset.sameAs",
+                            "value_uri": "https://clairx.ai/FungibleToken/evm.1/0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+                        },
+                        {
+                            "name": "sentAmount.asset.decimals",
+                            "value_long": 18
+                        },
+                        {
+                            "name": "sentAmount.asset.symbol",
+                            "value_keyword": "WETH"
+                        },
+                        {
+                            "name": "sentAmount.fiatEquivalent.value",
+                            "value_double": 2430.061420435401
+                        },
+                        {
+                            "name": "sentAmount.fiatEquivalent.currency",
+                            "value_keyword": "USD"
+                        },
+                        {
+                            "name": "transactionId",
+                            "value_keyword": "0x7f2ea15a1215c49fba628c3566ad520c07644b7b484a2eb7df39d8c01ede1941"
+                        },
+                        {
+                            "name": "blockTimestamp",
+                            "value_date": "2025-01-27T00:00:11.000Z"
+                        },
+                        {
+                            "name": "blockNumber",
+                            "value_long": 21712130
+                        },
+                        {
+                            "name": "transaction",
+                            "value_uri": "https://clairx.ai/BlockchainTransaction/evm.1/0x7f2ea15a1215c49fba628c3566ad520c07644b7b484a2eb7df39d8c01ede1941"
+                        },
+                        {
+                            "name": "recipient.sameAs",
+                            "value_uri": "https://clairx.ai/BlockchainAccount/evm.1/0x0f4a1d7fdf4890be35e71f3e0bbc4a0ec377eca3"
+                        },
+                        {
+                            "name": "recipient.network",
+                            "value_uri": "https://clairx.ai/BlockchainNetwork/evm.1"
+                        },
+                        {
+                            "name": "recipient.accountAddress",
+                            "value_keyword": "0x0f4a1d7fdf4890be35e71f3e0bbc4a0ec377eca3"
+                        },
+                        {
+                            "name": "recipient.accountType",
+                            "value_keyword": "https://clairx.ai/CA"
+                        },
+                        {
+                            "name": "sender.sameAs",
+                            "value_uri": "https://clairx.ai/BlockchainAccount/evm.1/0x0f4a1d7fdf4890be35e71f3e0bbc4a0ec377eca3"
+                        },
+                        {
+                            "name": "sender.network",
+                            "value_uri": "https://clairx.ai/BlockchainNetwork/evm.1"
+                        },
+                        {
+                            "name": "sender.accountAddress",
+                            "value_keyword": "0x0f4a1d7fdf4890be35e71f3e0bbc4a0ec377eca3"
+                        },
+                        {
+                            "name": "sender.accountType",
+                            "value_keyword": "https://clairx.ai/CA"
+                        }
+                    ],
+                    "sort_order": "000021712130000000030000000000000048",
+                    "updated_at": "2025-07-27T10:31:18.208491+00:00"
+                }
+            }
+        ]
+    }
+}

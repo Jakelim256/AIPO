@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bitcoin to Ethereum Cross-Chain Flow</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 100%);
+            color: #fff;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        h1 {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #ff9800, #627eea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #999;
+            margin-bottom: 30px;
+        }
+        
+        .visualization-container {
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+        
+        svg {
+            width: 100%;
+            height: 700px;  /* Increased height for better N×M visibility */
+            background: #0a0a0a;
+            border-radius: 8px;
+        }
+        
+        /* Node styles */
+        .node-rect {
+            stroke-width: 1px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .node-rect:hover {
+            stroke-width: 2px;
+            filter: brightness(1.2);
+        }
+        
+        .node-rect.input {
+            fill: #2a4a6a;
+            stroke: #4285f4;
+        }
+        
+        .node-rect.output {
+            fill: #2a5230;
+            stroke: #4caf50;
+        }
+        
+        .node-rect.bridge {
+            fill: #3a2a1a;
+            stroke: #ffd700;
+            stroke-width: 2px;
+        }
+        
+        .node-rect.exchange {
+            fill: #3a2210;
+            stroke: #ff9f00;
+            stroke-width: 2px;
+        }
+        
+        .node-rect.ethereum {
+            fill: #2a2a5a;
+            stroke: #627eea;
+        }
+        
+        .node-rect.wbtc {
+            fill: #3a1a3a;
+            stroke: #9c27b0;
+        }
+        
+        .node-rect.fee {
+            fill: #3a1a1a;
+            stroke: #ff6b6b;
+        }
+        
+        /* Link styles */
+        .link {
+            fill: none;
+            stroke-opacity: 0.4;
+            transition: stroke-opacity 0.3s;
+        }
+        
+        .link-utxo {
+            stroke: #ff9800;
+            stroke-dasharray: 5,3;
+            opacity: 0.6;
+        }
+        
+        .link-bridge {
+            stroke: #ffd700;
+            stroke-width: 3;
+        }
+        
+        .link-ethereum {
+            stroke: #627eea;
+        }
+        
+        .link-fee {
+            stroke: #ff6b6b;
+            stroke-dasharray: 5,5;
+        }
+        
+        .link-change {
+            stroke: #999;
+            stroke-width: 2;
+        }
+        
+        /* Edge label styles */
+        .edge-label {
+            pointer-events: none;
+            font-family: 'SF Mono', monospace;
+            text-shadow: 0 0 3px #000, 0 0 6px #000;
+        }
+        
+        .link:hover {
+            stroke-opacity: 0.8;
+            filter: drop-shadow(0 0 6px currentColor);
+        }
+        
+        /* Labels */
+        .node-label {
+            fill: #fff;
+            font-size: 11px;
+            pointer-events: none;
+        }
+        
+        .amount-label {
+            font-size: 10px;
+            font-weight: 600;
+            pointer-events: none;
+        }
+        
+        .amount-label.input {
+            fill: #ffd700;
+        }
+        
+        .amount-label.output {
+            fill: #4caf50;
+        }
+        
+        /* Tooltip */
+        .tooltip {
+            position: absolute;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.95);
+            color: white;
+            border-radius: 6px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 12px;
+            border: 1px solid #333;
+            max-width: 350px;
+        }
+        
+        .tooltip.show {
+            opacity: 1;
+        }
+        
+        /* Legend */
+        .legend {
+            margin-top: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 8px;
+            padding: 15px;
+        }
+        
+        .legend-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #00d4ff;
+        }
+        
+        .legend-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .legend-color {
+            width: 30px;
+            height: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Bitcoin → Ethereum Cross-Chain Flow</h1>
+        <div class="subtitle">UTXO to Account Model Bridge Transaction</div>
+        
+        <div class="visualization-container">
+            <svg id="cross-chain-viz"></svg>
+        </div>
+        
+        <div class="legend">
+            <div class="legend-title">Transaction Flow</div>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #ff9800;"></div>
+                    <span>Bitcoin UTXO (N-to-M)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #ffd700;"></div>
+                    <span>Bridge Transaction</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #627eea;"></div>
+                    <span>Ethereum Transaction</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #9c27b0;"></div>
+                    <span>WBTC Token</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="tooltip"></div>
+    
+    <script>
+        // Cross-chain transaction data
+        const crossChainData = {
+            // Bitcoin side - UTXO transactions
+            bitcoin: {
+                // TX1: 5-to-4 mixing transaction
+                tx1: {
+                    inputs: [
+                        { id: 'btc-in-1', address: 'bc1q_alice?', amount: 1.5, label: 'Alice?' },
+                        { id: 'btc-in-2', address: 'bc1q_bob?', amount: 1.0, label: 'Bob?' },
+                        { id: 'btc-in-3', address: 'bc1q_charlie?', amount: 1.2, label: 'Charlie?' },
+                        { id: 'btc-in-4', address: 'bc1q_dave?', amount: 0.8, label: 'Dave?' },
+                        { id: 'btc-in-5', address: 'bc1q_eve?', amount: 0.5, label: 'Eve?' }
+                    ],
+                    outputs: [
+                        { id: 'btc-out-1', address: '3Upbit_deposit', amount: 1.8, label: '🏦 Upbit', isExchange: true },
+                        { id: 'btc-out-2', address: 'bc1q_unknown_x', amount: 1.5, label: 'Unknown X' },
+                        { id: 'btc-out-3', address: 'bc1q_unknown_y', amount: 1.7, label: 'Unknown Y' }
+                    ],
+                    fee: 0.005,
+                    txHash: 'tx_complex_123xyz'
+                },
+                // TX2: Bridge deposit transaction
+                tx2: {
+                    inputs: [
+                        { id: 'btc-out-2', amount: 1.5 } // Using output from TX1
+                    ],
+                    outputs: [
+                        { id: 'bridge-deposit', address: '3BitGoBridge', amount: 1.498, label: '🌉 BitGo Bridge', isBridge: true }
+                    ],
+                    fee: 0.002,
+                    txHash: 'tx_bridge_789abc'
+                }
+            },
+            // Ethereum side - Account model
+            ethereum: {
+                bridgeWithdraw: {
+                    from: 'bridge-deposit',
+                    to: 'wbtc-contract',
+                    amount: 1.398, // After bridge fee
+                    label: 'WBTC Mint'
+                },
+                wbtcTransfer: {
+                    from: 'wbtc-contract',
+                    to: 'alice-eth',
+                    amount: 1.398,
+                    label: 'Transfer to Alice'
+                },
+                nodes: [
+                    { id: 'wbtc-contract', address: '0x2260FAC5...', label: 'WBTC Contract', type: 'wbtc' },
+                    { id: 'alice-eth', address: '0xAlice123...', label: 'Alice on ETH', type: 'ethereum' }
+                ]
+            }
+        };
+        
+        // Draw unified visualization
+        function drawCrossChainFlow() {
+            const svg = d3.select('#cross-chain-viz');
+            const width = svg.node().getBoundingClientRect().width;
+            const height = 700;  // Match the CSS height
+            
+            svg.attr('viewBox', `0 0 ${width} ${height}`);
+            svg.selectAll('*').remove();
+            
+            const margin = { top: 60, right: 40, bottom: 60, left: 40 };
+            const vizWidth = width - margin.left - margin.right;
+            const vizHeight = height - margin.top - margin.bottom;
+            
+            const g = svg.append('g')
+                .attr('transform', `translate(${margin.left},${margin.top})`);
+            
+            // Layout parameters
+            const nodeWidth = 140;
+            const nodeHeight = 30;
+            const nodeSpacing = 15;
+            
+            // Calculate positions for different sections with more spacing for N×M visibility
+            const sections = {
+                btcInputs: { x: 0, label: 'Bitcoin Inputs' },
+                btcTx1Outputs: { x: vizWidth * 0.35, label: 'TX1 Outputs' },  // Increased from 0.2 to 0.35
+                btcTx2: { x: vizWidth * 0.5, label: 'TX2' },
+                bridge: { x: vizWidth * 0.65, label: 'Bridge' },
+                ethereum: { x: vizWidth * 0.8, label: 'Ethereum' },
+                final: { x: vizWidth - nodeWidth, label: 'Final' }
+            };
+            
+            // Create nodes
+            const nodes = [];
+            
+            // Bitcoin TX1 inputs with more vertical spacing for clarity
+            const btcInputs = crossChainData.bitcoin.tx1.inputs;
+            const inputSpacing = nodeSpacing * 1.5; // Increased spacing between input nodes
+            const inputStartY = vizHeight/2 - (btcInputs.length * (nodeHeight + inputSpacing))/2;
+            btcInputs.forEach((input, i) => {
+                nodes.push({
+                    ...input,
+                    x: sections.btcInputs.x,
+                    y: inputStartY + i * (nodeHeight + inputSpacing),
+                    width: nodeWidth,
+                    height: nodeHeight,
+                    type: 'input'
+                });
+            });
+            
+            // Bitcoin TX1 outputs with more vertical spacing
+            const btcOutputs = crossChainData.bitcoin.tx1.outputs;
+            const outputSpacing = nodeSpacing * 1.5; // Increased spacing between output nodes
+            const outputStartY = vizHeight/2 - (btcOutputs.length * (nodeHeight + outputSpacing))/2;
+            btcOutputs.forEach((output, i) => {
+                nodes.push({
+                    ...output,
+                    x: sections.btcTx1Outputs.x,
+                    y: outputStartY + i * (nodeHeight + outputSpacing),
+                    width: nodeWidth,
+                    height: nodeHeight,
+                    type: output.isExchange ? 'exchange' : 'output'
+                });
+            });
+            
+            // Bridge deposit node
+            const bridgeNode = {
+                ...crossChainData.bitcoin.tx2.outputs[0],
+                x: sections.bridge.x,
+                y: vizHeight/2 - nodeHeight/2,
+                width: nodeWidth * 1.2,
+                height: nodeHeight * 1.5,
+                type: 'bridge'
+            };
+            nodes.push(bridgeNode);
+            
+            
+            // Ethereum nodes
+            const wbtcNode = {
+                ...crossChainData.ethereum.nodes[0],
+                x: sections.ethereum.x,
+                y: vizHeight/2 - nodeHeight * 1.5,
+                width: nodeWidth,
+                height: nodeHeight,
+                type: 'wbtc'
+            };
+            nodes.push(wbtcNode);
+            
+            const aliceEthNode = {
+                ...crossChainData.ethereum.nodes[1],
+                x: sections.final.x,
+                y: vizHeight/2 - nodeHeight/2,
+                width: nodeWidth,
+                height: nodeHeight,
+                type: 'ethereum'
+            };
+            nodes.push(aliceEthNode);
+            
+            // Create links
+            const links = [];
+            
+            // Calculate total input amount for probability calculation
+            const totalInputAmount = btcInputs.reduce((sum, input) => sum + input.amount, 0);
+            
+            // TX1: N-to-M links (all inputs to all outputs) with probability
+            btcInputs.forEach(input => {
+                btcOutputs.forEach(output => {
+                    // Calculate contribution probability based on input ratio
+                    const inputRatio = input.amount / totalInputAmount;
+                    const contributionProbability = inputRatio * 100; // As percentage
+                    
+                    links.push({
+                        source: nodes.find(n => n.id === input.id),
+                        target: nodes.find(n => n.id === output.id),
+                        type: 'utxo',
+                        value: input.amount / btcOutputs.length,
+                        inputAmount: input.amount,
+                        outputAmount: output.amount,
+                        inputLabel: input.label,
+                        outputLabel: output.label,
+                        probability: contributionProbability,
+                        txData: {
+                            txHash: crossChainData.bitcoin.tx1.txHash,
+                            totalInputs: btcInputs.length,
+                            totalOutputs: btcOutputs.length,
+                            totalInputAmount: totalInputAmount,
+                            fee: crossChainData.bitcoin.tx1.fee
+                        }
+                    });
+                });
+            });
+            
+            // TX2: Output to bridge (this is a certain 1-to-2 transaction)
+            const tx1Output2 = nodes.find(n => n.id === 'btc-out-2');
+            links.push({
+                source: tx1Output2,
+                target: bridgeNode,
+                type: 'bridge',
+                value: 1.4,
+                isCertain: true
+            });
+            
+            
+            // Bridge to WBTC
+            links.push({
+                source: bridgeNode,
+                target: wbtcNode,
+                type: 'bridge',
+                value: 1.398,
+                label: 'Cross-chain mint'
+            });
+            
+            // WBTC to Alice
+            links.push({
+                source: wbtcNode,
+                target: aliceEthNode,
+                type: 'ethereum',
+                value: 1.398
+            });
+            
+            // Draw links
+            const linkGroups = g.selectAll('.link-group')
+                .data(links)
+                .enter()
+                .append('g')
+                .attr('class', 'link-group');
+            
+            // Draw link paths
+            linkGroups.append('path')
+                .attr('class', d => `link link-${d.type}`)
+                .attr('d', d => {
+                    const x1 = d.source.x + d.source.width;
+                    const y1 = d.source.y + d.source.height/2;
+                    const x2 = d.target.x;
+                    const y2 = d.target.y + d.target.height/2;
+                    const midX = (x1 + x2) / 2;
+                    return `M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`;
+                })
+                .style('stroke-width', d => Math.max(1, Math.sqrt(d.value) * 5))
+                .style('stroke-dasharray', d => d.type === 'utxo' ? '5,3' : 'none')
+                .style('opacity', d => d.type === 'utxo' ? 0.6 : 1)
+                .on('mouseenter', function(event, d) {
+                    d3.select(this)
+                        .style('stroke-opacity', 0.8);
+                    
+                    if (d.type === 'utxo' && d.txData) {
+                        // Highlight all edges from the same input
+                        g.selectAll('.link-utxo')
+                            .filter(link => link.source.id === d.source.id)
+                            .style('stroke-opacity', 0.8)
+                            .style('stroke-width', link => Math.max(2, Math.sqrt(link.value) * 7));
+                        
+                        showTooltip(event, `
+                            <strong style="color: #ff9800;">${d.inputLabel} → ${d.outputLabel}</strong><br>
+                            <div style="margin: 8px 0; padding: 8px; background: rgba(255,152,0,0.1); border-radius: 4px;">
+                                <strong>기여 가능성: ${d.probability.toFixed(1)}%</strong><br>
+                                <span style="color: #999; font-size: 11px;">
+                                    ${d.inputLabel}의 ${d.inputAmount} BTC는<br>
+                                    전체 input ${d.txData.totalInputAmount} BTC의 ${d.probability.toFixed(1)}%
+                                </span>
+                            </div>
+                            <strong>Edge Details:</strong><br>
+                            From: ${d.inputAmount} BTC<br>
+                            To: ${d.outputLabel} (${d.outputAmount} BTC)<br>
+                            <hr style="margin: 5px 0; border-color: #333;">
+                            <span style="color: #ff9800;">⚠️ 주의사항</span><br>
+                            <span style="font-size: 11px; color: #999;">
+                                이는 통계적 추정치입니다.<br>
+                                실제로 ${d.inputLabel}가 ${d.outputLabel}에<br>
+                                기여했는지는 확인 불가능합니다.
+                            </span>
+                        `);
+                    } else if (d.type === 'bridge') {
+                        showTooltip(event, `
+                            <strong>Bridge Transaction</strong><br>
+                            Amount: ${d.value} BTC<br>
+                            ${d.label || 'BitGo Bridge deposit'}
+                        `);
+                    }
+                })
+                .on('mouseleave', function(event, d) {
+                    if (d.type === 'utxo') {
+                        // Reset all UTXO links
+                        g.selectAll('.link-utxo')
+                            .style('stroke-opacity', 0.4)
+                            .style('stroke-width', link => Math.max(1, Math.sqrt(link.value) * 5));
+                    } else {
+                        d3.select(this)
+                            .style('stroke-opacity', 0.4);
+                    }
+                    hideTooltip();
+                });
+            
+            // Add edge labels
+            linkGroups.each(function(d) {
+                const group = d3.select(this);
+                
+                // For N-to-M UTXO links, show probability
+                if (d.type === 'utxo' && d.txData && d.probability) {
+                    group.append('text')
+                        .attr('class', 'edge-label')
+                        .attr('x', () => {
+                            const x1 = d.source.x + d.source.width;
+                            const x2 = d.target.x;
+                            return (x1 + x2) / 2;
+                        })
+                        .attr('y', () => {
+                            const y1 = d.source.y + d.source.height/2;
+                            const y2 = d.target.y + d.target.height/2;
+                            return (y1 + y2) / 2 - 5;
+                        })
+                        .attr('text-anchor', 'middle')
+                        .style('fill', () => {
+                            if (d.probability > 30) return '#ffd700';
+                            if (d.probability > 10) return '#ff9800';
+                            return '#ff6b6b';
+                        })
+                        .style('font-size', '10px')
+                        .style('font-weight', '600')
+                        .text(() => {
+                            // Calculate expected amount based on proportional distribution
+                            const expectedAmount = (d.inputAmount * d.outputAmount / d.txData.totalInputAmount).toFixed(3);
+                            return `~${expectedAmount} BTC (${d.probability.toFixed(0)}%)`;
+                        });
+                }
+                // For certain links (bridge, change, ethereum), show actual amount
+                else if (d.isCertain || d.type === 'bridge' || d.type === 'ethereum' || d.type === 'change') {
+                    group.append('text')
+                        .attr('class', 'edge-label')
+                        .attr('x', () => {
+                            const x1 = d.source.x + d.source.width;
+                            const x2 = d.target.x;
+                            return (x1 + x2) / 2;
+                        })
+                        .attr('y', () => {
+                            const y1 = d.source.y + d.source.height/2;
+                            const y2 = d.target.y + d.target.height/2;
+                            return (y1 + y2) / 2 - 5;
+                        })
+                        .attr('text-anchor', 'middle')
+                        .style('fill', '#4caf50')
+                        .style('font-size', '10px')
+                        .style('font-weight', '600')
+                        .text(`${d.value.toFixed(3)} ${d.type === 'ethereum' ? 'WBTC' : 'BTC'}`);
+                }
+            });
+            
+            // Draw nodes
+            const nodeGroups = g.selectAll('.node')
+                .data(nodes)
+                .enter()
+                .append('g')
+                .attr('class', 'node')
+                .attr('transform', d => `translate(${d.x},${d.y})`);
+            
+            nodeGroups.append('rect')
+                .attr('class', d => `node-rect ${d.type}`)
+                .attr('width', d => d.width)
+                .attr('height', d => d.height)
+                .attr('rx', 4);
+            
+            // Node labels
+            nodeGroups.append('text')
+                .attr('class', 'node-label')
+                .attr('x', d => d.width/2)
+                .attr('y', d => d.height/2 - 4)
+                .attr('text-anchor', 'middle')
+                .text(d => d.label);
+            
+            // Amount labels
+            nodeGroups.append('text')
+                .attr('class', d => `amount-label ${d.type}`)
+                .attr('x', d => d.width/2)
+                .attr('y', d => d.height/2 + 8)
+                .attr('text-anchor', 'middle')
+                .text(d => d.amount ? `${d.amount.toFixed(3)} ${d.type === 'ethereum' || d.type === 'wbtc' ? 'WBTC' : 'BTC'}` : '');
+            
+            // Section labels
+            Object.entries(sections).forEach(([key, section]) => {
+                if (section.label) {
+                    g.append('text')
+                        .attr('x', section.x + nodeWidth/2)
+                        .attr('y', 20)
+                        .attr('text-anchor', 'middle')
+                        .style('fill', '#666')
+                        .style('font-size', '12px')
+                        .style('font-weight', '600')
+                        .text(section.label);
+                }
+            });
+            
+            // Title
+            g.append('text')
+                .attr('x', vizWidth/2)
+                .attr('y', -20)
+                .attr('text-anchor', 'middle')
+                .style('fill', '#fff')
+                .style('font-size', '16px')
+                .style('font-weight', '700')
+                .text('Complete Cross-Chain Flow: Bitcoin UTXO → Bridge → Ethereum WBTC');
+        }
+        
+        // Tooltip functions
+        function showTooltip(event, html) {
+            const tooltip = d3.select('.tooltip');
+            tooltip.html(html)
+                .style('left', (event.pageX + 10) + 'px')
+                .style('top', (event.pageY - 10) + 'px')
+                .classed('show', true);
+        }
+        
+        function hideTooltip() {
+            d3.select('.tooltip').classed('show', false);
+        }
+        
+        // Initialize visualization
+        drawCrossChainFlow();
+        
+        // Redraw on resize
+        window.addEventListener('resize', drawCrossChainFlow);
+    </script>
+</body>
+</html>

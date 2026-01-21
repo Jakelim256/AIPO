@@ -237,7 +237,7 @@ lsof -ti:8003 | xargs kill 2>/dev/null
 ### 프론트엔드 빌드
 
 ```bash
-cd apps/knowledge-graph/frontend
+cd ~/clair/lambda-clair-fe/apps/knowledge-graph
 npm run build
 ```
 

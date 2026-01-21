@@ -245,7 +245,7 @@ curl -s http://localhost:8003/api/v1/knowledge-graph/ontology/query/history?limi
 
 **구현 코드:**
 ```javascript
-// apps/knowledge-graph/frontend/src/components/QueryForm.js
+// ~/clair/lambda-clair-fe/apps/knowledge-graph/src/components/QueryForm.js
 
 const [queryHistory, setQueryHistory] = useState([]);
 
@@ -502,8 +502,8 @@ ORDER BY idx_scan DESC;
 - Handler: `apps/knowledge-graph/api/.../OntologyQueryHandler.kt`
 - Router: `apps/knowledge-graph/api/.../OntologyQueryRouter.kt`
 - Migration: `db_migration/knowledge-graph/api/src/main/resources/db/migration/V1.0~V1.2`
-- Frontend: `apps/knowledge-graph/frontend/src/components/QueryForm.js`
-- API Client: `apps/knowledge-graph/frontend/src/api/knowledgeGraphApi.js`
+- Frontend: `~/clair/lambda-clair-fe/apps/knowledge-graph/src/components/QueryForm.js`
+- API Client: `~/clair/lambda-clair-fe/apps/knowledge-graph/src/api/knowledgeGraphApi.js`
 
 **데이터베이스:**
 - Database: `clair_knowledge_graph_service`

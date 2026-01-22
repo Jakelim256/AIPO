@@ -14,212 +14,116 @@ tags:
 
 ## TL;DR
 
-- **용도**: Lambda Admin 플랫폼 (Super Admin 백오피스)
-- **포함 문서**: 3개 (API, Scheduler, Label Sync)
-- **핵심 키워드**: API 도메인, 스케줄러, Label 동기화
+- **용도**: **Clair Data Layer** (데이터 통합 관리 플랫폼)
+- **핵심 역할**: 외부 데이터 수집 → 원본 보존 → 분석/마트화 → 서비스 공급
+- **핵심 철학**: 온톨로지든 라벨이든, 저장소가 뭐든 **4-Layer로 하나의 시야**로 관리
+- **4-Layer**: Provider → Domain → Type → Data (분류/권한 체계)
+- **데이터 형태**: 온톨로지 (구조화 RDF) + 라벨 (entityId→tag)
+- **Tag Mart**: 라벨 파이프라인 → Investigation (custom_tag), LES 등에 공급
+
+---
+
+## 데이터 관리 철학
+
+### 4-Layer = 메타 분류 체계
+
+Lambda Admin의 핵심은 **[4-Layer 분류 체계](./4-layer-architecture.md)**입니다. 이 체계는:
+
+- **데이터 형태와 무관**: 온톨로지든 라벨이든 동일하게 분류
+- **저장소와 무관**: ES든, PostgreSQL이든, Virtuoso든 동일하게 관리
+- **하나의 시야**: Provider/Domain/Type 관점으로 모든 데이터 조회 가능
+
+```
+4-Layer 분류 체계
+Provider → Domain → Type → Data
+                          │
+                 ┌────────┴────────┐
+                 │                 │
+              온톨로지            라벨
+           (구조화 RDF)     (entityId→tag)
+                 │                 │
+                 ↓                 ↓
+        ES → Virtuoso/CH      PostgreSQL
+           (진화 중)            (현재)
+```
+
+### 데이터 형태: 온톨로지 vs 라벨
+
+| 구분 | 온톨로지 | 라벨 |
+|------|---------|------|
+| **구조** | Subject-Predicate-Object (RDF) | entityId → tag (단순 태그) |
+| **예시** | `<0x1234> hasTag <Tag/Mixer> ; riskScore 95` | `0x1234 → "Mixer"` |
+| **저장소** | ES (현재) → [Virtuoso/ClickHouse](../knowledge-graph/architecture/hybrid-federation-architecture.md) (미래) | PostgreSQL |
+| **전환** | 라벨 → 온톨로지화 (흔함) | 온톨로지 → 라벨화 (드묾) |
+
+### 서비스 연결: Tag Mart
+
+Tag Mart는 라벨 데이터를 각 서비스에 공급하는 파이프라인입니다. 동기화 상세는 [Label Sync 아키텍처](./label-sync/architecture.md)를 참고:
+
+```
+Tag Mart (Lambda Admin)
+     │
+     ├──→ Investigation (custom_tag) ← 현재 버전
+     ├──→ LES
+     └──→ 기타 서비스
+```
+
+---
+
+## Data Layer 아키텍처
+
+Lambda Admin은 단순 백오피스가 아니라 **Clair의 Data Layer**입니다. 외부 데이터를 수집하고, 원본을 보존하며, 분석/마트화하여 각 서비스에 공급합니다. 상세 설계는 [Data Proxy Layer Architecture](./data-proxy-architecture.md)를 참고.
+
+### 전체 구조
+
+```
+Lambda Admin (Clair Data Layer)
+│
+├── 4-Layer 분류 체계
+│   └── 온톨로지 + 라벨 통합 관리
+│
+├── Data Proxy Layer
+│   ├── CertiK API → Provider Storage
+│   ├── Chainalysis API → Provider Storage
+│   └── 기타 Provider
+│
+├── Provider Storage (원본 보존)
+│
+├── Tag Mart (분석/마트화)
+│
+└── Pipeline → 서비스 공급
+    ├── Investigation (custom_tag)
+    ├── LES
+    └── 기타 서비스
+```
+
+### 데이터 흐름 (3-Phase)
+
+| Phase | 트리거 | 처리 방식 | 결과 |
+|-------|--------|----------|------|
+| **Phase 1** | Service Cache MISS | 동기 (즉시) | Data Proxy → External API → Provider Storage + Return |
+| **Phase 2** | 배치 스케줄러 | 비동기 (주기적) | Provider Storage → 분석 → Tag Mart → Service Tag DB |
+| **Phase 3** | Service Cache MISS | 동기 (즉시) | Service Tag DB에서 조회 (외부 API 호출 없음) |
+
+### 장점
+
+- **원본 보존**: Provider Storage에 원본 데이터 유지 → 재분석 가능
+- **서비스 독립성**: 각 서비스는 자체 Tag DB 사용 → Provider 장애 영향 최소화
+- **비용 최적화**: Phase 3 이후 외부 API 호출 불필요 → 비용 절감
+- **품질 관리**: Tag Mart에서 데이터 정제/검증 → 일관된 품질
 
 ---
 
 ## 이 폴더의 문서들
 
-Lambda Admin은 **3개의 주요 서브시스템**으로 구성됩니다:
-
-| 서브시스템 | 설명 | 문서 |
-|-----------|------|------|
-| **API** | 13개 도메인 (auth, user, organization, chain 등) | (repo 참조) |
-| **Scheduler** | 6개 스케줄러 (통계 수집, ES 동기화, 네트워크 발견 등) | [scheduler.md](./scheduler/scheduler.md) |
-| **Label Sync** | Label 데이터 동기화 시스템 (PostgreSQL Cross-DB) | [label-sync.md](./label-sync/label-sync.md) |
-
-### 핵심 아키텍처 문서
-
 | 문서 | 설명 |
 |------|------|
-| [4-layer-architecture.md](./4-layer-architecture.md) | Provider → Domain → Type → Data 계층 구조 |
-| [label-sync/architecture.md](./label-sync/architecture.md) | 2-Phase Batch Processing 상세 설계 |
+| [4-layer-architecture.md](./4-layer-architecture.md) | Provider → Domain → Type → Data 계층 구조 철학 |
+| [data-proxy-architecture.md](./data-proxy-architecture.md) | Data Proxy Layer 3-Phase 흐름 (외부 API → 원본 보존 → 마트화) |
+| [label-sync/architecture.md](./label-sync/architecture.md) | Label 동기화 아키텍처 (2-Phase Batch Processing) |
+
+> **구현 상세** (API 도메인, Scheduler, DB 스키마 등): `clair-service-api-v2` repo 참조
 
 ---
 
-## 시스템 아키텍처
-
-Lambda Admin은 **Super Admin 백오피스 시스템**으로, 고객사 관리, 블록체인 인덱스 패턴 관리, 레이블 데이터 관리, 대시보드 통계 등의 기능을 제공합니다.
-
-### 핵심 역할
-
-- **Network Data 관리** (Elasticsearch): 블록체인 네트워크 데이터 인덱스 패턴 관리
-- **Label Data 관리** (PostgreSQL): Chainalysis, Elliptic 등 외부 레이블 데이터 관리
-- **고객사 권한 관리**: Organization별 데이터 접근 권한 제어 (4-Layer 구조)
-- **통계 수집 및 시각화**: 서비스 사용 현황 대시보드
-
-### 3대 서브시스템 관계도
-
-```mermaid
-graph TB
-    subgraph "Lambda Admin Platform"
-        subgraph "API (Port 8000)"
-            A[API 13개 도메인]
-            A1[auth - JWT 인증]
-            A2[user - 사용자 관리]
-            A3[organization - 고객사 관리]
-            A4[chain - 블록체인 인덱스 패턴]
-            A5[label - 레이블 데이터]
-            A6[dashboard - 통계 대시보드]
-            A7[catalog - 데이터 카탈로그]
-            A8[audit - 감사 로그]
-            A --> A1
-            A --> A2
-            A --> A3
-            A --> A4
-            A --> A5
-            A --> A6
-            A --> A7
-            A --> A8
-        end
-
-        subgraph "Scheduler (Port 8001)"
-            S[Scheduler 6개]
-            S1[BlockchainNetworkDiscoveryScheduler<br/>01:00 KST]
-            S2[DataOtherIndexDiscoveryScheduler<br/>02:00 KST]
-            S3[OtherDataIndexMetadataSyncScheduler<br/>03:00 KST]
-            S4[DataLabelHierarchySyncScheduler<br/>04:00 KST]
-            S5[ServiceStatisticsScheduler<br/>06:00 KST]
-            S6[ChainIndexMetadataSyncScheduler<br/>10분마다]
-            S --> S1
-            S --> S2
-            S --> S3
-            S --> S4
-            S --> S5
-            S --> S6
-        end
-
-        subgraph "Label Sync (진행 중)"
-            L[Label Sync]
-            L1[PostgreSQL Cross-DB 동기화]
-            L2[lambda_admin.data_label → org.custom_tags]
-            L --> L1
-            L --> L2
-        end
-    end
-
-    subgraph "External Systems"
-        ES[(Elasticsearch)]
-        PG[(PostgreSQL)]
-        CLAIR[CLAIR Service]
-        LES[LES Service]
-    end
-
-    A4 --> ES
-    S1 --> ES
-    S2 --> ES
-    S3 --> ES
-    S6 --> ES
-
-    A --> PG
-    S4 --> PG
-    S5 --> PG
-    L --> PG
-
-    S5 --> CLAIR
-    S5 --> LES
-```
-
-### 데이터 저장 전략
-
-**Elasticsearch (Network Data)**:
-- 블록체인 네트워크 데이터 (transfer_action, trade_action 등)
-- 인덱스 패턴: `ethereum_mainnet_blockchain_transfer_action*`
-- 시간 기반 인덱스: `ethereum_mainnet_blockchain_transfer_action_20240901`
-
-**PostgreSQL (Label Data + Metadata)**:
-- 외부 레이블 데이터 (Chainalysis, Elliptic, TRM Labs 등)
-- 고객사 정보, 사용자 정보, 권한 정보
-- 통계 데이터 (`service_daily_statistics`)
-- 블록체인 인덱스 메타데이터 (`blockchain_network_index`)
-
----
-
-## Quick Start
-
-### Use Case 1: API 도메인 이해
-
-1. 4-Layer 권한 시스템 → [4-layer-architecture.md](./4-layer-architecture.md)
-2. 구현 상세 → `clair-service-api-v2/knowledge/lambda-admin/api/`
-
-### Use Case 2: Scheduler 이해
-
-1. [scheduler/scheduler.md](./scheduler/scheduler.md) - 스케줄러 개요 + 실행 순서
-2. 구현 상세 → `clair-service-api-v2/knowledge/lambda-admin/scheduler/`
-
-### Use Case 3: Label Sync 프로젝트 이해
-
-1. [label-sync/label-sync.md](./label-sync/label-sync.md) - Label 동기화 개요
-2. [label-sync/architecture.md](./label-sync/architecture.md) - 2-Phase Batch Processing
-3. 구현 상세 → `clair-service-api-v2/knowledge/lambda-admin/label-sync/`
-
----
-
-## 주요 특징
-
-### 1. 4-Layer 데이터 구조
-
-Lambda Admin의 핵심 아키텍처:
-
-```
-Provider (데이터 제공자)
-  └─ Scope (데이터 범위)
-      └─ Category (데이터 카테고리)
-          └─ Label/Index (실제 데이터)
-```
-
-**예시**:
-```
-Lambda256 (Provider)
-  └─ network (Scope)
-      └─ ethereum-data (Category)
-          └─ ethereum_mainnet_blockchain_transfer_action* (Index Pattern)
-```
-
-📖 상세: [4-layer-architecture.md](./4-layer-architecture.md)
-
-### 2. 자동 상태 관리
-
-ChainIndexMetadataSyncScheduler가 블록체인 인덱스의 상태를 자동 관리:
-- **LIVE**: 1시간 이내 데이터 있음
-- **DELAYED**: 1시간 이상 데이터 없음
-
-### 3. 배치 처리 전략
-
-모든 스케줄러는 **BATCH_SIZE=3**을 사용하여 R2DBC Connection Pool 경합을 방지합니다.
-
-📖 상세: [scheduler/scheduler.md](./scheduler/scheduler.md)
-
----
-
-## 구현 상세 (repo 참조)
-
-> Lambda Admin 구현 상세는 clair-service-api-v2 repo에 있습니다.
-
-```
-clair-service-api-v2/knowledge/lambda-admin/
-├── lambda-admin.md           # Hub
-├── api/
-│   ├── api.md                # API 13개 도메인 개요
-│   ├── organization/
-│   │   ├── 4-layer-architecture.md  # ⭐ 4-Layer 상세
-│   │   └── permission-control.md
-│   └── chain/
-│       └── auto-status-management.md
-├── scheduler/
-│   └── scheduler.md          # 6개 스케줄러 개요
-└── label-sync/
-    ├── architecture.md       # ⭐ 2-Phase Batch Processing 상세
-    └── database-schema.md
-```
-
----
-
-## 다음 단계
-
-- 4-Layer 권한 구조 → [4-layer-architecture.md](./4-layer-architecture.md)
-- Scheduler를 보려면 → [scheduler/scheduler.md](./scheduler/scheduler.md)
-- Label Sync 프로젝트를 보려면 → [label-sync/label-sync.md](./label-sync/label-sync.md)
-- 상위 Hub로 가려면 → [clair.md](../clair.md)
+*상위 Hub: [clair.md](../clair.md)*

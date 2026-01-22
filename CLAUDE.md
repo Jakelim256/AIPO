@@ -126,6 +126,7 @@ AKB 관찰에 따르면 AI는 Hub 몇 개만 읽고 "충분하다"고 판단하�
 | **Nodit** | `projects/nodit/nodit.md` | Web3 인프라 플랫폼 |
 | **Scope** | `projects/scope/scope.md` | 스테이블코인 금융스택 |
 | **Clair** | `projects/clair/clair.md` | 블록체인 리스크 엔진 |
+| **Fassto** | `projects/fassto/fassto.md` | 풀필먼트 물류 최적화 |
 
 ### Clair 프로젝트 작업
 
@@ -147,6 +148,25 @@ AKB 관찰에 따르면 AI는 Hub 몇 개만 읽고 "충분하다"고 판단하�
 | AutoTrace/Investigation | **Hub 문서** | `projects/clair/investigation/investigation.md` |
 | Elasticsearch | **Hub 문서** | `projects/clair/storage/elasticsearch/elasticsearch.md` |
 | **비즈니스/파트너십** | **Hub 문서** | `projects/clair/business/business.md` |
+
+### Fassto 프로젝트 작업
+
+| 작업 | ⚠️ 먼저 읽기 | 진입점 |
+|------|-------------|--------|
+| Fassto 전체 지식 | - | `projects/fassto/fassto.md` |
+| **Phase 0 (FLAP 기획)** | **Hub 문서** | `projects/fassto/phase0-planning/phase0-planning.md` |
+| **Phase 1 (출고 Worker App)** | **Hub 문서** | `projects/fassto/phase1-outbound/phase1-outbound.md` |
+| **Phase 2 (FMS 2.0)** | **Hub 문서** | `projects/fassto/phase2-fms2/phase2-fms2.md` |
+
+#### FMS 2.0 PRD (화면별 명세)
+
+| 작업 | ⚠️ 먼저 읽기 | 진입점 |
+|------|-------------|--------|
+| **FMS 2.0 도메인 전체** | **Hub 문서** | `projects/fassto/fms2-prd/fms2-prd.md` |
+| WMS 화면 명세 | Hub 문서 | `projects/fassto/fms2-prd/wms/wms.md` |
+| IPO 화면 명세 | Hub 문서 | `projects/fassto/fms2-prd/ipo/ipo.md` |
+| WMS PDA 화면 명세 | Hub 문서 | `projects/fassto/fms2-prd/wms-pda/wms-pda.md` |
+| 공통 규칙 (포맷/검증/UX) | - | `projects/fassto/fms2-prd/common/common.md` |
 
 ### 공통 작업
 
@@ -184,6 +204,7 @@ AKB 관찰에 따르면 AI는 Hub 몇 개만 읽고 "충분하다"고 판단하�
 | **Nodit** | Web3 인프라 플랫폼 (20+ 메인넷, 노드 서비스, 데이터 API) | `projects/nodit/nodit.md` |
 | **Scope** | 스테이블코인 금융스택 (발행, 커스터디, 결제, 정산) | `projects/scope/scope.md` |
 | **Clair** | 블록체인 리스크 엔진 (온톨로지, AI 분석, FDS/AML) | `projects/clair/clair.md` |
+| **Fassto** | 풀필먼트 물류 최적화 (WMS/IPO/PDA, FMS 2.0) | `projects/fassto/fassto.md` |
 
 ---
 
@@ -209,7 +230,8 @@ lambda256-akb/
 │   ├── projects.md
 │   ├── nodit/                   # Nodit - Web3 인프라
 │   ├── scope/                   # Scope - 스테이블코인
-│   └── clair/                   # Clair - 리스크 엔진
+│   ├── clair/                   # Clair - 리스크 엔진
+│   └── fassto/                  # Fassto - 풀필먼트 물류
 │
 ├── learnings/                   # [Hub] 공통 기술 지식
 │   ├── learnings.md
@@ -281,4 +303,4 @@ lambda256-akb/
 
 ---
 
-*마지막 업데이트: 2026-01-20*
+*마지막 업데이트: 2026-01-22*

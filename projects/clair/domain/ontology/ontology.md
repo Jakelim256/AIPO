@@ -287,9 +287,11 @@ clair:Insurance a rdfs:Class ;
 | ⭐ **핵심 원칙 이해** | 📖 [Ontology Model](./ontology-model.md) | entity_id, RDF Triple, ES 저장 |
 | ⭐ **전체 스키마 레퍼런스** | 📖 [Ontology Reference](./reference/ontology-reference.md) | 모든 Entity Type, Predicate |
 | **FrAML 온톨로지** | 📖 [FrAML Ontology](./framl-schema-vocabulary.md) | FrAML 도메인 설계 (15개 타입, 5개 쿼리 패턴) |
+| **온톨로지 로드맵** | 📖 [Ontology Roadmap](./ontology-roadmap.md) | 확장 계획, Phase 1/2/3 우선순위 |
 | **TTL 스키마 관리** | 📖 [TTL Schema Management](./ttl-schema-management.md) | clair-v1 온톨로지, 스키마 확장 가이드 |
 | **블록체인 엔티티 이해** | 📖 [Blockchain Entities](./schemas/blockchain.md) | Account, Transfer, Trade, Bridge |
 | **한국 기업 데이터** | 📖 [KYB Schema](./schemas/kyb.md) | 한국 기업 온톨로지 |
+| **재무 데이터** | 📖 [Financial Schema](./schemas/financial.md) | 재무제표, 배당, XBRL 호환 |
 | **고객 데이터 (KYC)** | 📖 [KYC Schema](./schemas/kyc.md) | ServiceUser, 블록체인 연결 |
 | **위치 기반 연결** | 📖 [Place Entity](./schemas/place.md) | KYC-KYB 통합 검색용 |
 | **물류 온톨로지** | 📖 [Logistics Schema](./schemas/logistics.md) | Order, Shipment, Product, Carrier |
@@ -317,6 +319,7 @@ domain/ontology/
 │   ├── blockchain.md               # 블록체인 ES 구현 상세
 │   ├── blockchain-entity.md        # 🆕 FrAML 온톨로지 요약 (Entity)
 │   ├── blockchain-action.md        # 🆕 FrAML 액션 요약 (Action)
+│   ├── financial.md                # 🆕 재무 온톨로지 (FinancialReport, XBRL)
 │   ├── kyb.md                      # 한국 기업 온톨로지 (Organization, Person)
 │   ├── kyc.md                      # KYC 온톨로지 (ServiceUser, 블록체인 연결)
 │   ├── logistics.md                # 물류 온톨로지 (Order, Shipment, Product)
@@ -547,4 +550,4 @@ Clair는 Triple Store 대신 Elasticsearch를 사용합니다.
 
 ---
 
-*Last Updated: 2026-01-19*
+*Last Updated: 2026-01-20*

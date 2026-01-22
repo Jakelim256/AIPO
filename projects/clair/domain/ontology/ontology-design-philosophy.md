@@ -671,6 +671,55 @@ Schema.org Role Pattern의 가장 중요한 규칙입니다:
 | ShareholderRole | `shareholder` | `shareholder` | ✅ 동일 |
 | ServiceUserRole | `user` | `user` | ✅ 동일 |
 
+#### Schema.org Role Pattern 문서화 규칙: 속성 정의에 Role 포함하지 않음
+
+> **⚠️ Schema.org 컨벤션**: 속성 정의의 `domainIncludes`/`rangeIncludes`에 Role을 명시하지 않습니다.
+
+Schema.org는 Role을 "암묵적으로 모든 entity-valued 속성에서 사용 가능"하다고 간주합니다:
+
+```turtle
+# Schema.org의 member 속성 정의 (Role 없음!)
+schema:member a rdf:Property ;
+    schema:domainIncludes schema:Organization ;
+    schema:rangeIncludes schema:Person, schema:Organization .
+    # OrganizationRole이 없음!
+
+# 하지만 예시에서는 Role 사용
+:team schema:member [
+    a schema:OrganizationRole ;
+    schema:member :person ;
+] .
+```
+
+**문서화 위치:**
+
+| 위치 | Role 언급 | 설명 |
+|------|----------|------|
+| 속성 정의 (domainIncludes/rangeIncludes) | ❌ 없음 | Schema.org 컨벤션 |
+| 속성 rdfs:comment | ⚠️ 힌트만 | "Can be qualified with Role..." |
+| Role 클래스 rdfs:comment | ✅ 명시 | 어떤 속성과 사용되는지 설명 |
+| 속성 페이지 예시 | ✅ 있음 | JSON-LD 예시로 패턴 시연 |
+
+**Clair 적용:**
+
+```turtle
+# 속성 정의 - Role 없음 (Schema.org 컨벤션)
+clair:user a rdf:Property ;
+    schema:domainIncludes schema:Service ;
+    schema:rangeIncludes schema:Person ;
+    rdfs:comment "A user of a service. Can be qualified with ServiceUserRole for additional metadata." .
+
+# Role 클래스 정의 - 속성 사용법 명시
+clair:ServiceUserRole a rdfs:Class ;
+    rdfs:comment "A role representing a person's membership in a service. Used with clair:user property following Schema.org Role Pattern: Service -[user]-> ServiceUserRole -[user]-> Person." ;
+    rdfs:subClassOf schema:Role .
+```
+
+**참고 자료:**
+- [Schema.org Role](https://schema.org/Role)
+- [GitHub Issue #2787 - OrganizationRole inconsistency](https://github.com/schemaorg/schemaorg/issues/2787)
+- [W3C Roles in Schema.org](https://www.w3.org/wiki/images/c/c8/RolesinSchema.orgMay8.pdf)
+
 #### Clair 적용 예시
 
 **✅ 올바른 패턴 (EmployeeRole):**

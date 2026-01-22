@@ -338,5 +338,5 @@ return when {
 ## 참고 문서
 
 - [KYC Entity Type Issue](./kyc-entity-type-field-issue.md)
-- [Elasticsearch Index Strategy](../../storage/elasticsearch/elasticsearch.md)
-- [Local ES Data Setup Guide](../../storage/elasticsearch/local-es-data-setup-guide.md)
+- [Elasticsearch Index Strategy](../storage/elasticsearch/index-strategy.md)
+- [Local ES Data Setup Guide](../storage/elasticsearch/local-es-data-setup-guide.md)

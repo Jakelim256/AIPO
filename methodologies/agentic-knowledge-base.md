@@ -2,7 +2,6 @@
 title: Agentic Knowledge Base (AKB)
 akb_type: node
 status: active
-author: Seongsu Kang (Ethan)
 tags:
   - type/how-to
   - domain/akb
@@ -145,19 +144,34 @@ AI가 Grep으로 찾을 수 있도록 **핵심 키워드를 자연스럽게 포�
 
 ### Rule 2: 맥락 링크 (본문에 배치)
 
-**본문에 맥락과 함께** 링크를 배치합니다.
+**본문 흐름 속에서** 링크를 배치합니다.
 
+**예시 1: 본문 중간에 자연스럽게**
+```markdown
+Lambda Admin의 핵심은 **[4-Layer 분류 체계](./4-layer-architecture.md)**입니다.
+
+온톨로지 저장소는 ES에서 [Virtuoso/ClickHouse](./hybrid-federation.md)로 전환 예정입니다.
+```
+
+**예시 2: 다음 단계 섹션**
 ```markdown
 ## 다음 단계
 
 - DEX 거래 처리가 필요하다면 → [dex-handling.md](./dex-handling.md)
-- Bridge 크로스체인 추적이라면 → [bridge-patterns.md](./bridge-patterns.md)
-- 에러 디버깅이 필요하다면 → [debugging.md](./debugging.md)
+- Bridge 추적이라면 → [bridge-patterns.md](./bridge-patterns.md)
 ```
 
 **왜 효과적인가:**
 - 맥락이 있으면 AI가 "따라가야 할 이유"를 이해함
 - 읽는 흐름에서 자연스럽게 발견됨
+
+**덜 효과적인 패턴:**
+```markdown
+## Related Documentation  ← 맥락 없는 목록
+- [4-layer-architecture.md](./4-layer-architecture.md)
+- [hybrid-federation.md](./hybrid-federation.md)
+```
+→ 맥락 없이 나열만 하면 AI가 "왜 따라가야 하는지" 판단하기 어려움
 
 ### Rule 3: 파일명 키워드 최적화
 
@@ -316,7 +330,3 @@ AKB는 AI 에이전트의 실제 행동 패턴을 분석하여 설계되었습�
 > AI가 필요한 정보를 자연스럽게 찾아서 좋은 답변을 했다면, 그것이 AKB가 작동한 증거입니다.
 > AI가 메타적으로 "나는 지금 AKB를 따르고 있는가?"를 의식할 필요는 없습니다.
 > 그건 문서 설계자의 책임이지, AI의 책임이 아닙니다.
-
----
-
-*AKB Methodology - Designed by Seongsu Kang*

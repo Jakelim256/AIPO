@@ -16,11 +16,13 @@ Knowledge Graph API의 설계, 구현, 사용 방법을 문서화합니다.
 
 ## TL;DR
 
-- **쿼리 언어**: **SPARQL-like** (현재 13.5% 호환, 목표 90%)
-- **Discovery API**: **온톨로지 탐색** (Types, Predicates, Graphs, Stats, Describe)
-- **Filter 시스템**: **SPARQL 표현식** 지원 (`?a > 100`, `CONTAINS()`, `BOUND()`)
-- **Dynamic Schema Learning**: KG AI Assistant가 Discovery API에서 스키마 자동 학습
-- 장기 계획: **SPARQL → SPARQL-like Translator** 추가 예정
+- **아키텍처 전환 중**: Hybrid Federation (Virtuoso + ClickHouse + Ontop)
+- **Hot Storage**: **Virtuoso** (메타데이터, KYC/KYB, 리스크 점수)
+- **Cold Storage**: **ClickHouse** (100억+ 트랜잭션)
+- **Federation**: **RDF4J FedX** (통합 SPARQL 엔드포인트)
+- **기존 엔진**: Go/Kotlin SPARQL 엔진 → 브랜치 아카이빙
+
+> **Legacy (아카이빙)**: SPARQL-like 자체 엔진, Discovery API, Filter 시스템
 
 ---
 
@@ -119,8 +121,21 @@ knowledge-graph/
 
 ## Architecture (시스템 설계)
 
-### [Architecture Overview](./architecture/overview.md) ⭐
-**목적**: KG 서비스 전체 아키텍처 개요
+### [Hybrid Federation Architecture](./architecture/hybrid-federation-architecture.md) ⭐ NEW
+**목적**: 100억+ 트리플 처리를 위한 하이브리드 연합 아키텍처
+
+- **Virtuoso**: Hot Storage (메타데이터, KYC/KYB)
+- **ClickHouse**: Cold Storage (100억+ 트랜잭션)
+- **Ontop**: ClickHouse → 가상 RDF 매핑
+- **FedX**: 통합 SPARQL Federation
+- 구축 로드맵 및 즉시 실행 항목
+
+**난이도**: Advanced | 15min
+
+---
+
+### [Architecture Overview](./architecture/overview.md) (Legacy)
+**목적**: KG 서비스 전체 아키텍처 개요 (아카이빙 대상)
 
 - 서비스 정의 및 핵심 가치
 - 시스템 구성도
@@ -254,7 +269,7 @@ npm run build
 
 ## 다음 단계
 
-- 온톨로지 구조를 이해하려면 → [Clair Ontology 모델](../domain/ontology/ontology-model.md)
+- 온톨로지 구조를 이해하려면 → [Clair Ontology 모델](../domain/ontology-model.md)
 - Entity ID 체계를 파악하려면 → [Entity ID System](../domain/entity-id-system.md)
 - Storage 설계 이해가 필요하다면 → [Storage Architecture](../architecture/storage-architecture.md)
 - ES 인덱스 전략을 알아보려면 → [Elasticsearch Index Strategy](../storage/elasticsearch/elasticsearch.md)
@@ -262,4 +277,4 @@ npm run build
 
 ---
 
-**Last Updated**: 2026-01-05 | **Version**: 3.1
+**Last Updated**: 2026-01-21 | **Version**: 4.0

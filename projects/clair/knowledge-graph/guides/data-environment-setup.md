@@ -443,7 +443,7 @@ tail -f /tmp/kg-api.log | grep "executionTime"
 - 📖 [Query Best Practices](./query-best-practices.md) - Entity ID vs Literal, select clause design
 - 📖 [API Endpoints & Testing Guide](./kg-api-endpoints-and-testing.md) - Complete API usage guide
 - 📖 [Query Engine](../architecture/query-engine.md) - Optimizer architecture
-- 📖 [Index Strategy](../../storage/elasticsearch/elasticsearch.md) - ES index architecture
+- 📖 [Index Strategy](../storage/elasticsearch/index-strategy.md) - ES index architecture (if exists)
 
 ---
 

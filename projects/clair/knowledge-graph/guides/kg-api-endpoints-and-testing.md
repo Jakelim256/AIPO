@@ -771,9 +771,9 @@ python scripts/elasticsearch/setup_local_es_aliases.py
 ## 관련 문서
 
 - [SPARQL Query Debugging](./sparql-query-debugging-join-test.md) - JOIN 쿼리 문제 해결
-- [Local ES Data Setup Guide](../../storage/elasticsearch/local-es-data-setup-guide.md) - 로컬 ES 데이터 설정
-- [Ontology Model](../../domain/ontology/ontology-model.md) - 데이터 모델 상세
-- [Index Strategy](../../storage/elasticsearch/elasticsearch.md) - ES 인덱스 전략
+- [Local ES Data Setup Guide](../storage/elasticsearch/local-es-data-setup-guide.md) - 로컬 ES 데이터 설정
+- [Ontology Model](../domain/ontology-model.md) - 데이터 모델 상세
+- [Index Strategy](../storage/elasticsearch/index-strategy.md) - ES 인덱스 전략
 
 ## 자동화 테스트 프레임워크
 

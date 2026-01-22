@@ -16,9 +16,28 @@ tags:
 
 ## TL;DR
 
-- **Clair Investigation Service** 개발 경험에서 축적한 **133개** 기술 문서
-- **블록체인** 조사 서비스, **온톨로지 설계**, **Elasticsearch**, **AI** 시스템
+- **Clair**: Lambda256의 블록체인 분석 플랫폼 (**Investigation** + **FRAML**)
+- **133개** 기술 문서: 온톨로지 설계, Elasticsearch, AI 시스템
 - **구조**: 온톨로지 설계 (Entity 정의) → 응용 시스템 (Nexy, KG 등)
+
+---
+
+## Clair 제품 구조
+
+| 제품 | 설명 | 비고 |
+|------|------|------|
+| **Investigation** | 블록체인 조사 서비스 (AutoTrace, Graph, Tag, AI Report) | LES로 VV에 제공 |
+| **FRAML** | Rule 기반 AML/Fraud 탐지 시스템 | Clair Only |
+
+### 핵심 기술 (Clair Only)
+
+| 기술 | 설명 |
+|------|------|
+| **Nexy** | Agentic RAG - 자연어 기반 블록체인 분석 |
+| **Knowledge Graph** | SPARQL 쿼리 엔진 |
+| **FrAML 온톨로지** | RDFS 기반 Entity/Relationship 설계 |
+
+> 📖 비즈니스/파트너십 상세: [business.md](./business/business.md)
 
 ---
 
@@ -175,17 +194,16 @@ tags:
 | [backend-design.md](./framl/backend-design.md) | Backend 설계 - DB 스키마, API, DP 연동 |
 | [template-schema-design.md](./framl/template-schema-design.md) | Template Schema - Frontend 제공 방식 |
 
-### Lambda Admin (Super Admin 백오피스)
+### Lambda Admin (Clair Data Layer)
 
-> **Lambda Admin = 고객사 관리, 데이터 권한, Label 동기화 시스템**
+> **Lambda Admin = Clair Data Layer** (외부 데이터 수집 → 원본 보존 → 분석/마트화 → 서비스 공급)
 
 | 문서 | 설명 |
 |------|------|
-| [lambda-admin.md](./lambda-admin/lambda-admin.md) | Lambda Admin Hub - 3대 서브시스템 개요 |
-| [4-layer-architecture.md](./lambda-admin/4-layer-architecture.md) | Provider → Domain → Type → Data 계층 구조 |
-| [scheduler.md](./lambda-admin/scheduler/scheduler.md) | 6개 스케줄러 시스템 |
-| [label-sync.md](./lambda-admin/label-sync/label-sync.md) | PostgreSQL Cross-DB 동기화 |
-| [architecture.md](./lambda-admin/label-sync/architecture.md) | 2-Phase Batch Processing 상세 |
+| [lambda-admin.md](./lambda-admin/lambda-admin.md) | **Clair Data Layer Hub** - 4-Layer 분류, Tag Mart, 3-Phase 흐름 |
+| [4-layer-architecture.md](./lambda-admin/4-layer-architecture.md) | Provider → Domain → Type → Data 철학 (저장소/데이터형태 무관) |
+| [data-proxy-architecture.md](./lambda-admin/data-proxy-architecture.md) | Data Proxy Layer 3-Phase 흐름 (외부 API → 원본 보존 → 마트화) |
+| [architecture.md](./lambda-admin/label-sync/architecture.md) | Label Sync 2-Phase Batch Processing |
 
 ---
 

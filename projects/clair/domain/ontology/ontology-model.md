@@ -197,5 +197,5 @@ entity.properties["address"]  // 기존 코드 호환성 유지 ✅
 ## 참고 문서
 - [Naming Convention](../naming-convention.md) - 도메인 모델 정의
 - [Entity ID System](../entity-id-system.md) - Entity ID 체계
-- [Elasticsearch Index Strategy](../../storage/elasticsearch/elasticsearch.md) - 인덱스 전략
+- [Elasticsearch Index Strategy](../../storage/elasticsearch/index-strategy.md) - 인덱스 전략
 - `knowledge/Clair 온톨로지 기반 블록체인 데이터 인덱스 전체 구조.md` - 온톨로지 전체 구조

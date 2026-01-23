@@ -2,7 +2,8 @@
   "permissions": {
     "allow": [
       "WebFetch(domain:skyinsights.certik.com)",
-      "WebSearch"
+      "WebSearch",
+      "Bash(find:*)"
     ]
   }
 }

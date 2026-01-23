@@ -31,11 +31,12 @@ related:
 
 ## 파트너십 목록
 
-| 파트너 | 계약 형태 | 상태 | 문서 |
-|--------|----------|------|------|
-| **VV** | 기술 파트너십 | 운영 중 | [verifyvasp-overview.md](./verifyvasp-overview.md) |
-| **VV** | LES 라이선스 (1년) | 계약 진행 중 | [les-vv-partnership.md](./les-vv-partnership.md) |
-| **CertiK** | 라벨 데이터 API 연동 | 검토 중 | [certik-skyinsights-analysis.md](./certik-skyinsights-analysis.md) |
+| 파트너        | 계약 형태         | 상태      | 문서                                                                 |
+| ---------- | ------------- | ------- | ------------------------------------------------------------------ |
+| **VV**     | 기술 파트너십       | 운영 중    | [verifyvasp-overview.md](./verifyvasp-overview.md)                 |
+| **VV**     | LES 라이선스 (1년) | 계약 진행 중 | [les-vv-partnership.md](./les-vv-partnership.md)                   |
+| **CertiK** | 라벨 데이터 API 연동 | 검토 중    | [certik-skyinsights-analysis.md](./certik-skyinsights-analysis.md) |
+|            |               |         |                                                                    |
 
 ---
 

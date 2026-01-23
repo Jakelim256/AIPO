@@ -140,14 +140,14 @@ AKB 관찰에 따르면 AI는 Hub 몇 개만 읽고 "충분하다"고 판단하�
 
 #### 응용 시스템
 
-| 작업 | ⚠️ 먼저 읽기 | 진입점 |
-|------|-------------|--------|
-| Clair 전체 지식 | - | `projects/clair/clair.md` |
-| **Nexy (Agentic RAG)** | **Hub 문서** | `projects/clair/nexy/nexy.md` |
-| Knowledge Graph/SPARQL | **Hub 문서** | `projects/clair/knowledge-graph/knowledge-graph.md` |
-| AutoTrace/Investigation | **Hub 문서** | `projects/clair/investigation/investigation.md` |
-| Elasticsearch | **Hub 문서** | `projects/clair/storage/elasticsearch/elasticsearch.md` |
-| **비즈니스/파트너십** | **Hub 문서** | `projects/clair/business/business.md` |
+| 작업                      | ⚠️ 먼저 읽기   | 진입점                                                     |
+| ----------------------- | ---------- | ------------------------------------------------------- |
+| Clair 전체 지식             | -          | `projects/clair/clair.md`                               |
+| **Nexy (Agentic RAG)**  | **Hub 문서** | `projects/clair/nexy/nexy.md`                           |
+| Knowledge Graph/SPARQL  | **Hub 문서** | `projects/clair/knowledge-graph/knowledge-graph.md`     |
+| AutoTrace/Investigation | **Hub 문서** | `projects/clair/investigation/investigation.md`         |
+| Elasticsearch           | **Hub 문서** | `projects/clair/storage/elasticsearch/elasticsearch.md` |
+| **비즈니스/파트너십**           | **Hub 문서** | `projects/clair/business/business.md`                   |
 
 ### Fassto 프로젝트 작업
 
